@@ -4,7 +4,7 @@
 import type { StaticImageData } from "next/image";
 import { img } from "./images";
 
-export type ShowcaseKind = "social" | "digital" | "design" | "video" | "it";
+export type ShowcaseKind = "social" | "digital" | "design" | "video";
 
 export type ServicePage = {
   slug: string;
@@ -220,53 +220,6 @@ export const servicePages: ServicePage[] = [
       { q: "Which software do you use?", a: "Adobe Premiere Pro and After Effects for most work, CapCut for fast social edits." },
       { q: "Can you shoot the video too?", a: "I focus on editing. I can guide you on shooting with a phone so footage is easy to edit." },
       { q: "How do I send footage?", a: "Google Drive, Dropbox or WeTransfer — whichever is easiest for you." },
-    ],
-  },
-  {
-    slug: "it-management",
-    short: "Networks, cloud & support",
-    heroImage: img.nightLaptop,
-    heroAlt: "Woman in a hijab working late on a laptop",
-    teaser: "Currently IT Manager at DEPLLC. Six years of networks, cloud workspaces, backups and security — managed so the office simply stays online.",
-    label: "IT Management",
-    showcase: "it",
-    eyebrow: "IT Manager @ DEPLLC · 6 years",
-    title: "Technology that just works — so the team can too.",
-    highlight: "just works",
-    intro:
-      "I'm currently the IT Manager at DEPLLC, with six years of hands-on experience behind me. Networks, devices, cloud workspaces, backups and security, managed end to end — fewer outages, faster fixes and a clear view of every system in the business.",
-    stats: [
-      { value: "6+", label: "years managing IT" },
-      { value: "[XXX]+", label: "users supported" },
-      { value: "[XX.X]%", label: "network uptime" },
-      { value: "<[X]h", label: "average ticket resolution" },
-    ],
-    included: [
-      { title: "Network & Wi-Fi", body: "Design, setup and monitoring of routers, firewalls, switches and access points." },
-      { title: "Cloud workspace", body: "Microsoft 365 / Google Workspace setup, migration and administration." },
-      { title: "Backup & recovery", body: "Automated, tested backups and a plan for when things go wrong." },
-      { title: "Cyber security", body: "Antivirus, MFA, access control, policies and staff awareness training." },
-      { title: "Helpdesk", body: "User support, ticketing and on-site or remote troubleshooting." },
-      { title: "Assets & vendors", body: "Device inventory, licences, CCTV, printers and vendor contracts." },
-    ],
-    showcaseTitle: "How an office is kept online",
-    showcaseIntro: "IT work rarely has screenshots — so here it is as a network map, project case studies and live-status style monitoring.",
-    process: [
-      { title: "Assess", body: "Inventory of devices, network, accounts and risks." },
-      { title: "Plan", body: "Priorities, budget and an upgrade roadmap." },
-      { title: "Implement", body: "Setup, migration and hardening with minimal downtime." },
-      { title: "Document", body: "Network maps, passwords vault and procedures." },
-      { title: "Support", body: "Monitoring, maintenance and helpdesk." },
-    ],
-    packages: [
-      { name: "Setup", price: "Rs [XX,XXX]", note: "one-time", features: ["Network & Wi-Fi setup", "Workspace setup", "Security basics", "Documentation"] },
-      { name: "Managed IT", price: "Rs [XX,XXX]", note: "per month", featured: true, features: ["Up to [XX] users", "Helpdesk support", "Backups & monitoring", "Monthly health report"] },
-      { name: "Consulting", price: "Rs [X,XXX]", note: "per hour", features: ["IT audit", "Upgrade roadmap", "Vendor selection", "Migration planning"] },
-    ],
-    faqs: [
-      { q: "Do you provide on-site support?", a: "Yes — on-site in my city, and remote support anywhere in Pakistan." },
-      { q: "Can you migrate our email without downtime?", a: "Yes. Migrations are planned and run after hours so email keeps working throughout." },
-      { q: "What certifications do you hold?", a: "[List your certifications, e.g. CCNA, Microsoft 365 Administrator, CompTIA]." },
     ],
   },
 ];

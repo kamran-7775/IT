@@ -86,7 +86,7 @@ export function Hero() {
           <div className="glow glass-strong float absolute -right-12 -bottom-14 hidden w-36 rounded-[22px] p-1.5 sm:block" style={{ animationDelay: "-3s" }}>
             <div className="relative aspect-[3/4] overflow-hidden rounded-[16px]">
               <Reel src={reels.latteArt.src} poster={reels.latteArt.poster} label="Sample café brand reel" />
-              <span className="absolute top-2 left-2 rounded-full bg-black/40 px-2 py-0.5 text-[10px] backdrop-blur">▶ Latest reel</span>
+              <span className="absolute top-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px]">▶ Latest reel</span>
             </div>
           </div>
 

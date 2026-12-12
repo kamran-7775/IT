@@ -250,66 +250,9 @@ function Video() {
   );
 }
 
-function IT() {
-  const cases = [
-    { t: "Office network rebuild", p: "Wi-Fi dropping across [X] floors.", a: "New firewall, managed switches, mesh access points, separate guest network.", r: "Downtime down [XX]%" },
-    { t: "Email & files to the cloud", p: "Ageing local server, no remote access.", a: "[XX] users moved to Microsoft 365 over a weekend.", r: "Zero data lost" },
-    { t: "Backup & security", p: "No backups, shared passwords.", a: "Daily automated backups, MFA on every account, staff training.", r: "Restore in under [X] hours" },
-  ];
-  return (
-    <div className="flex flex-col gap-20">
-      <div className="grid gap-12 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <Photo src={img.switchBlue} alt="Ethernet cables neatly connected to a network switch" ratio="aspect-[4/3]" caption="Core switch — re-cabled and labelled" sizes="(min-width: 768px) 40vw, 100vw" />
-        </Reveal>
-        {/* Simple network map */}
-        <Reveal delay={80} className="md:col-span-6 md:col-start-7">
-          <Sub note="Typical small office">Network map</Sub>
-          <ol className="flex flex-col text-lg">
-            {[
-              ["Internet", "Fibre + backup line"],
-              ["Firewall", "VPN for remote staff"],
-              ["Core switch", "Separate staff & guest networks"],
-              ["Access points · PCs · printers · CCTV", "[XX] devices, all inventoried"],
-              ["Cloud", "Microsoft 365 / Google Workspace, daily backup"],
-            ].map(([a, b], i, arr) => (
-              <li key={a} className="grid grid-cols-[28px_1fr] gap-4">
-                <span className="flex flex-col items-center" aria-hidden="true">
-                  <span className="mt-2 size-2.5 rounded-full bg-violet shadow-[0_0_10px_#a78bfa]" />
-                  {i < arr.length - 1 && <span className="w-px flex-1 bg-white/20" />}
-                </span>
-                <span className="pb-6">
-                  {a}
-                  <span className="block text-sm text-muted">{b}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </div>
-      <div className="grid gap-10 border-t border-white/25 pt-10 md:grid-cols-3">
-        {cases.map((c, i) => (
-          <Reveal key={c.t} delay={i * 80} className="flex flex-col gap-4">
-            <span className="text-xs tabular-nums text-muted">Case 0{i + 1}</span>
-            <h3 className="font-serif text-3xl leading-tight">{c.t}</h3>
-            <p className="text-[15px] leading-relaxed"><span className="text-muted">Problem — </span>{c.p}</p>
-            <p className="text-[15px] leading-relaxed"><span className="text-muted">What I did — </span>{c.a}</p>
-            <p className="mt-auto font-serif text-2xl text-accent italic">{c.r}</p>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="text-[15px]">
-        <span className="mr-3 text-xs tracking-widest text-muted uppercase">Certifications</span>
-        [CCNA] · [Microsoft 365 Administrator] · [CompTIA A+]
-      </Reveal>
-    </div>
-  );
-}
-
 export const showcases: Record<ShowcaseKind, () => React.ReactNode> = {
   social: Social,
   digital: Digital,
   design: Design,
   video: Video,
-  it: IT,
 };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reel } from "@/components/Reel";
 import { designs } from "@/components/designs/Designs";
 import { ratioValue, type GalleryItem } from "@/content/gallery";
 
@@ -24,18 +25,7 @@ export function GalleryMedia({ item, large = false, sizes }: { item: GalleryItem
         />
       )}
       {m.type === "video" && (
-        <video
-          src={m.src}
-          poster={m.poster}
-          aria-label={item.title}
-          autoPlay={!large}
-          muted={!large}
-          controls={large}
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <Reel src={m.src} poster={m.poster} label={item.title} controls={large} className="absolute inset-0" />
       )}
     </div>
   );

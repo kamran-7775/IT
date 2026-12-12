@@ -8,6 +8,7 @@
  */
 import Image, { type StaticImageData } from "next/image";
 import { img, reels } from "@/content/images";
+import { Reel } from "../Reel";
 
 function Frame({ className = "", style, children }: { className?: string; style?: React.CSSProperties; children: React.ReactNode }) {
   return (
@@ -954,7 +955,7 @@ function GradeBeforeAfter() {
 function CaptionsReel() {
   return (
     <Frame>
-      <video src={reels.dough.src} poster={reels.dough.poster} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
+      <Reel src={reels.dough.src} poster={reels.dough.poster} className="absolute inset-0" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
       <p className="font-alt absolute inset-x-[8cqw] bottom-[26cqw] text-center text-[9cqw] leading-[1.05] font-extrabold text-white uppercase [text-shadow:0_0.8cqw_0_#000]">
         the dough that
@@ -1004,7 +1005,7 @@ function Poster({ src, className = "" }: { src: string; className?: string }) {
 }
 
 function Clip({ src, poster, className = "" }: { src: string; poster: string; className?: string }) {
-  return <video src={src} poster={poster} autoPlay muted loop playsInline preload="metadata" className={`h-full w-full object-cover ${className}`} />;
+  return <Reel src={src} poster={poster} className={className} />;
 }
 
 const wave = Array.from({ length: 48 }, (_, i) => 30 + Math.round(Math.abs(Math.sin(i * 1.7) * 55 + Math.cos(i * 0.6) * 15)));

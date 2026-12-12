@@ -24,12 +24,12 @@ export const site = {
   socials: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/amna-naveed-12164a228" }],
 };
 
-export const heroBadges = ["Meta & TikTok Ads", "Reels & YouTube", "Brand design", "IT & networks"];
+export const heroBadges = ["Meta & TikTok Ads", "Reels & YouTube", "Brand design", "SEO & email"];
 
 export const heroStats = [
   { value: "6+", label: "years of experience" },
   { value: "[XX]+", label: "brands helped" },
-  { value: "5", label: "crafts, one partner" },
+  { value: "4", label: "crafts, one partner" },
 ];
 
 // Scrolling ribbon under the hero.
@@ -43,9 +43,8 @@ export const marquee = [
   "YouTube edits",
   "SEO",
   "Email marketing",
-  "Microsoft 365",
-  "Networks & Wi-Fi",
-  "Cyber security",
+  "Content strategy",
+  "Canva",
 ];
 
 // Career timeline. Only the current role is confirmed — fill in the earlier ones.

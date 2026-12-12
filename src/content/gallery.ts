@@ -121,13 +121,6 @@ export const galleries: Record<string, GalleryItem[]> = {
     { title: "Behind the edit", category: "Tools & workflow", ratio: "video", media: d("timelineEditor") },
   ],
 
-  "it-management": [
-    { title: "Office monitoring board", category: "Monitoring", ratio: "landscape", media: d("statusBoard") },
-    { title: "Core switch, re-cabled", category: "Networks", ratio: "landscape", media: p(img.switchBlue, "Blue ethernet cables neatly connected to a network switch") },
-    { title: "Server room maintenance", category: "Infrastructure", ratio: "landscape", media: p(img.itRacks, "Server racks in a server room") },
-    { title: "Patch panel labelling", category: "Networks", ratio: "landscape", media: p(img.patchPanel, "Labelled cables in a patch panel") },
-    { title: "Switch ports & uplinks", category: "Networks", ratio: "landscape", media: p(img.switchPorts, "Close-up of ethernet cables plugged into switch ports") },
-  ],
 };
 
 // Which gallery pieces (by position) lead each service: hero collage on the service page and the home-page chapter.
@@ -136,5 +129,4 @@ export const featured: Record<string, number[]> = {
   "digital-marketing": [1, 0, 2],
   "graphic-design": [0, 5, 1],
   "video-editing": [0, 3, 1],
-  "it-management": [0, 1, 3],
 };

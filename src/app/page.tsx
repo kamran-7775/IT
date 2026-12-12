@@ -21,7 +21,7 @@ export default function Home() {
           <Reveal className="mx-auto max-w-[1240px] px-4 text-center md:px-6">
             <span className="text-[13px] tracking-widest text-muted uppercase">The portfolio</span>
             <h2 className="mt-4 font-serif text-5xl leading-none md:text-7xl">
-              Five crafts, <em className="text-gradient pr-2">one partner.</em>
+              Four crafts, <em className="text-gradient pr-2">one partner.</em>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted">
               Flyers, business cards, posts, reels, ads, blogs, emails and more — filter by service and tap any piece to see it full size.

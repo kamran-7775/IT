@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contact } from "@/components/Contact";
@@ -66,14 +65,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
 
         <Reveal className="mx-auto mt-16 max-w-[1240px] px-4 md:px-6">
-          {page.slug === "it-management" ? (
-            <figure>
-              <div className="glass-strong relative aspect-[4/3] overflow-hidden rounded-[36px] md:aspect-[16/7]">
-                <Image src={page.heroImage} alt={page.heroAlt} fill sizes="100vw" placeholder="blur" loading="eager" className="object-cover" />
-              </div>
-            </figure>
-          ) : (
-            // Collage of this service's client work; each piece keeps its own shape, all the same height
+          {/* Collage of this service's client work; each piece keeps its own shape, all the same height */}
             <a href="#gallery" className="glow glass-strong flex items-start gap-2 rounded-[36px] p-2 md:gap-3 md:p-3">
               {heroWork.map((item, i) => (
                 <div key={i} className={`min-w-0 ${i > 0 ? "hidden md:block" : ""}`} style={{ flex: `${ratioValue[item.ratio]} 1 0%` }}>
@@ -81,7 +73,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </div>
               ))}
             </a>
-          )}
         </Reveal>
 
         {/* Numbers */}

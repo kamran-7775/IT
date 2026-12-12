@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { experience, site } from "@/content/site";
 import { Label } from "../Label";
 import { Reveal } from "../Reveal";
@@ -54,9 +53,6 @@ export function Experience() {
           <Reveal delay={140} className="glass rounded-[32px] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-xs tracking-widest text-muted uppercase">What I look after day to day</h3>
-              <Link href="/services/it-management" className="link-draw text-sm">
-                IT Management →
-              </Link>
             </div>
             <div className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3">
               {focus.map((f) => (
