@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Label } from "@/components/Label";
 import { Nav } from "@/components/Nav";
 import { Reveal } from "@/components/Reveal";
+import { CountUp, Lift, SplitWords } from "@/components/motion";
 import { showcases } from "@/components/service/Showcases";
 import { ServiceGallery } from "@/components/gallery/WorkGallery";
 import { featured, galleries, ratioValue } from "@/content/gallery";
@@ -30,7 +31,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!page) notFound();
 
   const Showcase = showcases[page.showcase];
-  const [before, after] = page.title.split(page.highlight);
   const index = servicePages.findIndex((s) => s.slug === page.slug);
   const next = servicePages[(index + 1) % servicePages.length];
   const heroWork = (featured[page.slug] ?? []).map((n) => galleries[page.slug]?.[n]).filter((x) => x !== undefined);
@@ -50,9 +50,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Reveal delay={60}>
             <p className="mt-10 text-[15px] text-muted md:mt-14">{page.eyebrow}</p>
             <h1 className="mt-4 max-w-[1150px] font-serif text-[13vw] leading-[0.9] tracking-[-0.02em] md:text-[7.4vw] xl:text-[108px]">
-              {before}
-              <em className="text-gradient pr-2">{page.highlight}</em>
-              {after}
+              <SplitWords text={page.title} accent={page.highlight} delay={150} />
             </h1>
           </Reveal>
           <Reveal delay={120} className="mt-12 grid gap-8 md:grid-cols-12">
@@ -80,7 +78,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="grid grid-cols-2 border-b border-line md:grid-cols-4">
             {page.stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 60} className={`py-10 pr-6 ${i % 2 ? "pl-6 md:pl-0" : ""}`}>
-                <div className="text-gradient font-serif text-5xl leading-none md:text-6xl">{s.value}</div>
+                <CountUp value={s.value} className="text-gradient block font-serif text-5xl leading-none md:text-6xl" />
                 <div className="mt-2 text-sm text-muted">{s.label}</div>
               </Reveal>
             ))}
@@ -92,7 +90,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Label n="01" note="Sample brands — concept work">{`Gallery — ${galleries[page.slug]?.length ?? 0} pieces`}</Label>
           <Reveal>
             <h2 className="mt-8 mb-10 max-w-3xl font-serif text-5xl leading-[0.95] md:text-6xl">
-              The <em className="text-gradient pr-2">work</em>, up close.
+              <SplitWords text="The work, up close." accent="work," />
             </h2>
           </Reveal>
           <ServiceGallery slug={page.slug} />
@@ -129,7 +127,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <Label n="04">How it works</Label>
             <ol className="mt-10 grid gap-10 md:grid-cols-5 md:gap-6">
               {page.process.map((step, i) => (
-                <Reveal as="li" key={step.title} delay={i * 70} className="flex flex-col gap-3">
+                <Reveal as="li" key={step.title} delay={i * 110} y={50} scale={0.9} className="flex flex-col gap-3">
                   <span className="font-serif text-6xl leading-none text-violet/50">{i + 1}</span>
                   <h3 className="text-lg font-medium">{step.title}</h3>
                   <p className="text-[15px] leading-relaxed text-muted">{step.body}</p>
@@ -144,7 +142,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Label n="05" note="Every package can be tailored">Packages</Label>
           <div className="mt-6">
             {page.packages.map((p, i) => (
-              <Reveal key={p.name} delay={i * 70} className={`mt-3 grid gap-6 rounded-[28px] p-7 md:grid-cols-12 md:items-baseline md:p-9 ${p.featured ? "glass-strong" : "glass"}`}>
+              <Reveal key={p.name} delay={i * 90} x={-40} y={0} className="mt-3">
+                <Lift y={-4}>
+                <div className={`grid gap-6 rounded-[28px] p-7 md:grid-cols-12 md:items-baseline md:p-9 ${p.featured ? "glow glass-strong" : "glass"}`}>
                 <div className="md:col-span-3">
                   <h3 className="font-serif text-4xl">{p.name}</h3>
                   {p.featured && <span className="mt-2 inline-block text-xs tracking-widest text-accent uppercase">Most chosen</span>}
@@ -161,6 +161,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <a href="#contact" className="link-draw self-start text-[15px] md:col-span-2 md:justify-self-end">
                   Enquire →
                 </a>
+                </div>
+                </Lift>
               </Reveal>
             ))}
           </div>

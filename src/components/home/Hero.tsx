@@ -3,6 +3,7 @@ import { servicePages } from "@/content/services";
 import { heroBadges, heroStats, marquee, site } from "@/content/site";
 import { reels } from "@/content/images";
 import { Reel } from "../Reel";
+import { CountUp, Magnetic, PopIn, SplitWords, Tilt } from "../motion";
 import { Reveal } from "../Reveal";
 import { WorkReel } from "./WorkReel";
 // Positions of the floating glass badges around the portrait.
@@ -10,7 +11,8 @@ const badgeSpots = ["-left-20 top-[2%]", "-right-16 top-[16%]", "-left-24 top-[6
 
 export function Hero() {
   return (
-    <section id="top" className="pt-32 md:pt-40">
+    <section id="top" className="relative pt-32 md:pt-40">
+      <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[900px]" aria-hidden="true" />
       <div className="mx-auto grid max-w-[1240px] items-center gap-16 px-4 md:px-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-8">
           <Reveal className="flex flex-wrap gap-2">
@@ -26,7 +28,7 @@ export function Hero() {
           <Reveal delay={60}>
             <p className="text-lg text-muted">Assalam-o-Alaikum, I&apos;m {site.name} —</p>
             <h1 className="mt-3 font-serif text-[15vw] leading-[0.9] tracking-[-0.02em] sm:text-7xl lg:text-[100px]">
-              I make brands <em className="text-gradient pr-2">worth</em> following.
+              <SplitWords text="I make brands worth following." accent="worth" delay={150} />
             </h1>
           </Reveal>
           <Reveal delay={120}>
@@ -37,17 +39,21 @@ export function Hero() {
             </p>
           </Reveal>
           <Reveal delay={180} className="flex flex-wrap gap-3">
-            <a href="#portfolio" className="btn-primary rounded-full px-7 py-4 font-medium text-white">
-              Explore my work ↓
-            </a>
-            <a href="#contact" className="glass rounded-full px-7 py-4 font-medium transition hover:bg-white/15">
-              Start a project
-            </a>
+            <Magnetic>
+              <a href="#portfolio" className="btn-primary shine inline-block rounded-full px-7 py-4 font-medium text-white">
+                Explore my work ↓
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="#contact" className="glass inline-block rounded-full px-7 py-4 font-medium transition hover:bg-white/15">
+                Start a project
+              </a>
+            </Magnetic>
           </Reveal>
           <Reveal delay={240} className="grid max-w-[540px] grid-cols-3 gap-3">
             {heroStats.map((s) => (
               <div key={s.label} className="glow glass shine rounded-2xl px-4 py-4">
-                <div className="text-gradient font-serif text-4xl leading-none">{s.value}</div>
+                <CountUp value={s.value} className="text-gradient block font-serif text-4xl leading-none" />
                 <div className="mt-1.5 text-xs text-muted">{s.label}</div>
               </div>
             ))}
@@ -57,6 +63,7 @@ export function Hero() {
         {/* Portrait in a glass frame */}
         <Reveal delay={120} className="relative mx-auto w-full max-w-[440px] px-6">
           <div className="absolute inset-6 -z-10 rounded-[48px] bg-gradient-to-br from-[#4f6bff] via-[#7c3aed] to-[#c084fc] opacity-60 blur-3xl" aria-hidden="true" />
+          <Tilt max={8}>
           <div className="glow glass-strong rounded-[40px] p-3">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[30px] bg-[radial-gradient(circle_at_30%_20%,#3b3fae,#16154a_55%,#0b0a26)]">
               {site.portrait ? (
@@ -82,6 +89,7 @@ export function Hero() {
               </div>
             </div>
           </div>
+          </Tilt>
 
           <div className="glow glass-strong float absolute -right-12 -bottom-14 hidden w-36 rounded-[22px] p-1.5 sm:block" style={{ animationDelay: "-3s" }}>
             <div className="relative aspect-[3/4] overflow-hidden rounded-[16px]">
@@ -91,13 +99,11 @@ export function Hero() {
           </div>
 
           {heroBadges.map((b, i) => (
-            <span
-              key={b}
-              className={`glass-strong float absolute hidden rounded-full px-4 py-2 text-sm whitespace-nowrap sm:block ${badgeSpots[i]}`}
-              style={{ animationDelay: `${i * -1.4}s` }}
-            >
-              {b}
-            </span>
+            <PopIn key={b} delay={500 + i * 140} className={`absolute z-10 hidden sm:block ${badgeSpots[i]}`}>
+              <span className="glass-strong float block rounded-full px-4 py-2 text-sm whitespace-nowrap" style={{ animationDelay: `${i * -1.4}s` }}>
+                {b}
+              </span>
+            </PopIn>
           ))}
         </Reveal>
       </div>
@@ -117,14 +123,18 @@ export function Hero() {
       <WorkReel />
 
       {/* Quick jump to each chapter of the portfolio below */}
-      <Reveal delay={200} className="mx-auto mt-12 flex max-w-[1240px] flex-wrap justify-center gap-2 px-4">
+      <div className="mx-auto mt-12 flex max-w-[1240px] flex-wrap justify-center gap-2 px-4">
         {servicePages.map((s, i) => (
-          <a key={s.slug} href={`#${s.slug}`} className="glass rounded-full px-5 py-2.5 text-sm transition hover:bg-white/15">
-            <span className="mr-2 text-violet tabular-nums">0{i + 1}</span>
-            {s.label}
-          </a>
+          <PopIn key={s.slug} delay={i * 90}>
+            <Magnetic strength={0.25}>
+              <a href={`#${s.slug}`} className="glass block rounded-full px-5 py-2.5 text-sm transition hover:bg-white/15">
+                <span className="mr-2 text-violet tabular-nums">0{i + 1}</span>
+                {s.label}
+              </a>
+            </Magnetic>
+          </PopIn>
         ))}
-      </Reveal>
+      </div>
     </section>
   );
 }

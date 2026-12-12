@@ -1,5 +1,6 @@
 import { experience, site } from "@/content/site";
 import { Label } from "../Label";
+import { CountUp, Item, Stagger } from "../motion";
 import { Reveal } from "../Reveal";
 
 const focus = ["Networks & firewalls", "Microsoft 365 / Workspace", "Backups & recovery", "Cyber security", "Helpdesk & users", "Devices & vendors"];
@@ -14,7 +15,7 @@ export function Experience() {
           <div className="absolute -top-24 -right-24 size-72 rounded-full bg-[#7c3aed] opacity-40 blur-3xl" aria-hidden="true" />
           <span className="text-xs tracking-widest text-muted uppercase">Currently</span>
           <div>
-            <div className="text-gradient font-serif text-[150px] leading-[0.8] md:text-[190px]">{site.years}+</div>
+            <CountUp value={`${site.years}+`} duration={2} className="text-gradient block font-serif text-[150px] leading-[0.8] md:text-[190px]" />
             <p className="mt-4 font-serif text-3xl leading-tight">years making technology and teams work together.</p>
           </div>
           <div className="flex items-center gap-4 rounded-2xl border border-line bg-white/[0.04] p-4">
@@ -31,9 +32,9 @@ export function Experience() {
         {/* Timeline */}
         <div className="flex flex-col gap-6 lg:col-span-7">
           <Reveal delay={80} className="glass rounded-[32px] p-6 md:p-8">
-            <ol className="flex flex-col">
+            <Stagger as="ol" gap={0.18} className="flex flex-col">
               {experience.map((e, i) => (
-                <li key={e.role + e.when} className="grid grid-cols-[24px_1fr] gap-5">
+                <Item as="li" key={e.role + e.when} className="grid grid-cols-[24px_1fr] gap-5">
                   <span className="flex flex-col items-center" aria-hidden="true">
                     <span className={`mt-2 size-3 rounded-full ${e.current ? "bg-emerald-400 shadow-[0_0_14px_#34d399]" : "bg-violet/70"}`} />
                     {i < experience.length - 1 && <span className="w-px flex-1 bg-gradient-to-b from-white/30 to-white/5" />}
@@ -46,21 +47,21 @@ export function Experience() {
                     <p className="mt-1 text-sm text-violet">{e.org}</p>
                     <p className="mt-3 leading-relaxed text-muted">{e.body}</p>
                   </div>
-                </li>
+                </Item>
               ))}
-            </ol>
+            </Stagger>
           </Reveal>
           <Reveal delay={140} className="glass rounded-[32px] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-xs tracking-widest text-muted uppercase">What I look after day to day</h3>
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3">
+            <Stagger gap={0.06} className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3">
               {focus.map((f) => (
-                <span key={f} className="shine rounded-2xl border border-line bg-white/[0.03] px-4 py-3 text-sm">
+                <Item key={f} className="shine rounded-2xl border border-line bg-white/[0.03] px-4 py-3 text-sm">
                   {f}
-                </span>
+                </Item>
               ))}
-            </div>
+            </Stagger>
           </Reveal>
         </div>
       </div>

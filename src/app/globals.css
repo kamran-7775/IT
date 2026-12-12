@@ -173,6 +173,27 @@ body {
   pointer-events: none;
   z-index: 1;
 }
+/* Border lights up where the cursor is (position from Spotlight.tsx) */
+.glow::before {
+  background:
+    radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgb(255 255 255 / 0.85), transparent 45%),
+    linear-gradient(140deg, rgb(143 176 255 / 0.7), rgb(167 139 250 / 0.15) 40%, rgb(226 168 255 / 0.6));
+}
+/* …and a soft light follows it across the card */
+.glow:not(.shine)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(150 130 255 / 0.13), transparent 42%);
+}
+.glow:not(.shine):hover::after {
+  opacity: 1;
+}
 
 /* Light sweep across a card on hover */
 .shine {
@@ -244,27 +265,6 @@ body {
   background-size: 100% 1px;
 }
 
-/* Scroll reveal — CSS only; content stays visible where unsupported */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry calc(5% + var(--delay, 0) * 60%) entry calc(65% + var(--delay, 0) * 60%);
-    }
-  }
-}
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -288,4 +288,65 @@ body {
 /* Second ribbon row runs the other way */
 .marquee-reverse {
   animation-direction: reverse;
+}
+
+/* ---------- Extra polish ---------- */
+
+/* Thin progress line at the very top while scrolling */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 70;
+  transform-origin: left;
+  background: linear-gradient(90deg, #5b7cff, #8b5cf6, #c084fc);
+  box-shadow: 0 0 12px rgb(139 92 246 / 0.8);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Navbar tightens up once you start scrolling */
+    .nav-shrink {
+      animation: nav-shrink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 220px;
+    }
+  }
+}
+@keyframes nav-shrink {
+  to {
+    max-width: 1080px;
+    transform: translateY(-6px);
+  }
+}
+
+/* Faint grid behind the hero, fading out at the edges */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
+}
+
+/* Small section label with a gradient dash: "—— THE PORTFOLIO" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, #5b7cff, #c084fc);
+}
+
+html {
+  scrollbar-color: #4b3fb8 #07071c;
 }

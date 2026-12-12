@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { servicePages } from "@/content/services";
 import { site } from "@/content/site";
@@ -27,8 +28,13 @@ export function Nav() {
   }, [menu]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4">
-      <nav className="nav-bar mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pr-2 pl-2">
+    <motion.header
+      className="fixed inset-x-0 top-4 z-50 px-4"
+      initial={{ y: -90, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.1 }}
+    >
+      <nav className="nav-bar nav-shrink mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pr-2 pl-2">
         <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} — home`}>
           <span className="flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-[#5b7cff] via-[#8b5cf6] to-[#c084fc] font-serif text-xl text-white italic shadow-[0_6px_20px_-6px_#8b5cf6]">
             AN
@@ -52,8 +58,15 @@ export function Nav() {
               Services
               <span className={`text-xs transition ${menu ? "rotate-180" : ""}`} aria-hidden="true">▾</span>
             </button>
+            <AnimatePresence>
             {menu && (
-              <div className="nav-bar absolute top-[calc(100%+14px)] -left-4 w-[360px] rounded-3xl p-2">
+              <motion.div
+                className="nav-bar absolute top-[calc(100%+14px)] -left-4 w-[360px] origin-top-left rounded-3xl p-2"
+                initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              >
                 {servicePages.map((s, i) => (
                   <Link
                     key={s.slug}
@@ -68,8 +81,9 @@ export function Nav() {
                     </span>
                   </Link>
                 ))}
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
           <Link href="/#portfolio" className="rounded-full px-4 py-2.5 text-fg/85 transition hover:bg-white/10 hover:text-fg">Portfolio</Link>
           <Link href="/#experience" className="rounded-full px-4 py-2.5 text-fg/85 transition hover:bg-white/10 hover:text-fg">Experience</Link>
@@ -94,8 +108,14 @@ export function Nav() {
         </button>
       </nav>
 
+      <AnimatePresence>
       {open && (
-        <div className="nav-bar mx-auto mt-3 max-h-[calc(100vh-110px)] max-w-[1240px] overflow-y-auto rounded-3xl p-3 md:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -16, scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 320, damping: 28 }}
+          className="nav-bar mx-auto mt-3 max-h-[calc(100vh-110px)] max-w-[1240px] overflow-y-auto rounded-3xl p-3 md:hidden">
           {servicePages.map((s) => (
             <Link key={s.slug} href={`/services/${s.slug}`} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 font-serif text-3xl hover:bg-white/10">
               {s.label}
@@ -107,8 +127,9 @@ export function Nav() {
           <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3 block rounded-2xl py-4 text-center font-medium text-white">
             Let&apos;s talk
           </a>
-        </div>
+        </motion.div>
       )}
-    </header>
+      </AnimatePresence>
+    </motion.header>
   );
 }

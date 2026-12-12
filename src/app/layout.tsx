@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter_Tight, Playfair_Display } from "next/font/google";
+import { MotionProvider, ScrollProgress } from "@/components/motion";
+import { Spotlight } from "@/components/Spotlight";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -10,7 +12,7 @@ const luxe = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"],
 const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Social Media, Design, Video & IT`,
+  title: `${site.name} — Social Media, Design & Video`,
   description:
     "Organic and paid social media marketing, digital marketing, graphic design and video editing.",
 };
@@ -24,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <span />
           <span />
         </div>
-        {children}
+        <ScrollProgress />
+        <Spotlight />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

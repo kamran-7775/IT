@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ServicePage } from "@/content/services";
 import { featured, galleries } from "@/content/gallery";
 import { GalleryMedia } from "../gallery/GalleryMedia";
+import { Item, Lift, Parallax, SplitWords, Stagger } from "../motion";
 import { Reveal } from "../Reveal";
 
 /**
@@ -18,9 +19,11 @@ export function Chapter({ page, index, total }: { page: ServicePage; index: numb
   return (
     <section id={page.slug} className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-20 md:px-6 md:py-28">
       <div className="glow glass relative overflow-hidden rounded-[36px] p-5 md:p-8">
-        <span className={`pointer-events-none absolute -top-10 font-serif text-[260px] leading-none text-white/[0.03] select-none ${flip ? "left-6" : "right-6"}`} aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+        <Parallax speed={70} className={`pointer-events-none absolute -top-10 select-none ${flip ? "left-6" : "right-6"}`}>
+          <span className="font-serif text-[260px] leading-none text-white/[0.04]" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </Parallax>
         <div className={`grid gap-8 lg:grid-cols-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
           {/* Text */}
           <div className="flex flex-col justify-between gap-10 p-2 md:p-4 lg:col-span-5">
@@ -31,19 +34,21 @@ export function Chapter({ page, index, total }: { page: ServicePage; index: numb
                 </span>
                 <span>{page.eyebrow}</span>
               </div>
-              <h2 className="mt-8 font-serif text-5xl leading-[0.95] md:text-7xl">{page.label}</h2>
+              <h2 className="mt-8 font-serif text-5xl leading-[0.95] md:text-7xl">
+                <SplitWords text={page.label} />
+              </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted">{page.teaser}</p>
             </Reveal>
 
             <Reveal delay={80}>
-              <ul className="grid grid-cols-2 gap-2">
+              <Stagger as="ul" className="grid grid-cols-2 gap-2">
                 {page.included.slice(0, 4).map((it) => (
-                  <li key={it.title} className="shine flex items-center gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-3 text-sm">
+                  <Item as="li" key={it.title} className="shine flex items-center gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-3 text-sm">
                     <span className="size-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#8fb0ff] to-[#e2a8ff]" aria-hidden="true" />
                     {it.title}
-                  </li>
+                  </Item>
                 ))}
-              </ul>
+              </Stagger>
               <div className="mt-6 grid grid-cols-2 gap-2">
                 {page.stats.slice(0, 2).map((s) => (
                   <div key={s.label} className="px-1">
@@ -62,16 +67,21 @@ export function Chapter({ page, index, total }: { page: ServicePage; index: numb
           <div className="lg:col-span-7">
             <div className="columns-2 gap-3">
               {picks.map((item, i) => (
-                <Reveal key={item.title + i} delay={i * 80} className="mb-3 break-inside-avoid">
+                <Reveal key={item.title + i} delay={i * 120} y={60} scale={0.94} className="mb-3 break-inside-avoid">
+                  <Lift>
                   <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[20px]">
                     <div className="transition duration-[1.2s] ease-out group-hover:scale-[1.03]">
                       <GalleryMedia item={item} sizes="(min-width: 1024px) 340px, 50vw" />
                     </div>
+                    <span className="absolute top-3 right-3 z-10 flex size-10 translate-y-2 items-center justify-center rounded-full bg-white text-lg text-[#14123a] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden="true">
+                      ↗
+                    </span>
                     <span className="glass-dark absolute inset-x-3 bottom-3 rounded-2xl px-3 py-2 text-xs">
                       {item.title}
                       {item.brand && <span className="text-white/60"> · {item.brand}</span>}
                     </span>
                   </Link>
+                  </Lift>
                 </Reveal>
               ))}
             </div>
