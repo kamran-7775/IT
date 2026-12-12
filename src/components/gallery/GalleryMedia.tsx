@@ -8,7 +8,7 @@ export function GalleryMedia({ item, large = false, sizes }: { item: GalleryItem
   const m = item.media;
   const Design = m.type === "design" ? designs[m.key] : null;
   return (
-    <div className="relative w-full overflow-hidden rounded-[18px] bg-white/[0.04]" style={{ aspectRatio: ratioValue[item.ratio] }}>
+    <div className="relative w-full overflow-hidden rounded-[3px] bg-fg/[0.03]" style={{ aspectRatio: ratioValue[item.ratio] }}>
       {Design && (
         <div role="img" aria-label={`${item.title}${item.brand ? ` — ${item.brand}` : ""}`} className="absolute inset-0">
           <Design />

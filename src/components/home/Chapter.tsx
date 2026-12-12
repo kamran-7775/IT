@@ -57,35 +57,44 @@ export function Chapter({ page, index, total }: { page: ServicePage; index: numb
                   </div>
                 ))}
               </div>
-              <Link href={href} className="btn-primary mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium text-white">
-                Explore {page.label} →
+              <Link href={href} className="btn-primary mt-8 flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-medium text-white sm:inline-flex sm:w-auto">
+                <span className="sm:hidden">Explore this service →</span>
+                <span className="hidden sm:inline">Explore {page.label} →</span>
               </Link>
             </Reveal>
           </div>
 
           {/* Client work for this service */}
           <div className="lg:col-span-7">
-            <div className="columns-2 gap-3">
-              {picks.map((item, i) => (
-                <Reveal key={item.title + i} delay={i * 120} y={60} scale={0.94} className="mb-3 break-inside-avoid">
-                  <Lift>
-                  <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[20px]">
-                    <div className="transition duration-[1.2s] ease-out group-hover:scale-[1.03]">
-                      <GalleryMedia item={item} sizes="(min-width: 1024px) 340px, 50vw" />
-                    </div>
-                    <span className="absolute top-3 right-3 z-10 flex size-10 translate-y-2 items-center justify-center rounded-full bg-white text-lg text-[#14123a] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden="true">
-                      ↗
-                    </span>
-                    <span className="glass-dark absolute inset-x-3 bottom-3 rounded-2xl px-3 py-2 text-xs">
-                      {item.title}
-                      {item.brand && <span className="text-white/60"> · {item.brand}</span>}
-                    </span>
-                  </Link>
-                  </Lift>
-                </Reveal>
+            {/* Two hand-balanced columns (CSS columns mis-measure animated items on phones) */}
+            <div className="grid grid-cols-2 items-start gap-2.5 sm:gap-3">
+              {[0, 1].map((col) => (
+                <div key={col} className="flex flex-col gap-2.5 sm:gap-3">
+                  {picks
+                    .map((item, i) => ({ item, i }))
+                    .filter(({ i }) => i % 2 === col)
+                    .map(({ item, i }) => (
+                      <Reveal key={item.title + i} delay={i * 120} y={60} scale={0.94}>
+                        <Lift>
+                          <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[16px] sm:rounded-[20px]">
+                            <div className="transition duration-[1.2s] ease-out group-hover:scale-[1.03]">
+                              <GalleryMedia item={item} sizes="(min-width: 1024px) 340px, 50vw" />
+                            </div>
+                            <span className="absolute top-3 right-3 z-10 hidden size-10 translate-y-2 items-center justify-center rounded-full bg-white text-lg text-[#14123a] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:flex" aria-hidden="true">
+                              ↗
+                            </span>
+                            <span className="glass-dark absolute inset-x-3 bottom-3 hidden rounded-2xl px-3 py-2 text-xs sm:block">
+                              {item.title}
+                              {item.brand && <span className="text-white/60"> · {item.brand}</span>}
+                            </span>
+                          </Link>
+                        </Lift>
+                      </Reveal>
+                    ))}
+                </div>
               ))}
             </div>
-            <Link href={`${href}#gallery`} className="link-draw mt-1 inline-block text-sm text-muted">
+            <Link href={`${href}#gallery`} className="link-draw mt-3 inline-block text-sm text-muted">
               View all {all.length} pieces in the {page.label} gallery →
             </Link>
           </div>

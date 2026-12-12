@@ -25,10 +25,10 @@ export function Contact() {
 
   return (
     <section id="contact" className="mx-auto max-w-[1240px] px-4 py-20 md:px-6 md:py-28">
-      <div className="glass-strong relative overflow-hidden rounded-[40px]">
+      <div className="glass-strong relative overflow-hidden rounded-[28px] md:rounded-[40px]">
         <div className="absolute -top-40 -right-20 size-[480px] rounded-full bg-[#7c3aed] opacity-40 blur-[120px]" aria-hidden="true" />
         <div className="absolute -bottom-40 -left-20 size-[420px] rounded-full bg-[#3b4cff] opacity-40 blur-[120px]" aria-hidden="true" />
-        <div className="relative grid gap-12 p-8 md:p-14 lg:grid-cols-2">
+        <div className="relative grid gap-10 p-5 sm:p-8 md:gap-12 md:p-14 lg:grid-cols-2">
           <Reveal className="flex flex-col justify-between gap-10">
             <div>
               <span className="text-[13px] text-muted">{site.availability}</span>
@@ -52,7 +52,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={100}>
-            <form onSubmit={submit} className="glass flex flex-col gap-5 rounded-[28px] p-6 md:p-8">
+            <form onSubmit={submit} className="glass flex flex-col gap-5 rounded-[24px] p-5 sm:rounded-[28px] md:p-8">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="flex flex-col gap-2 text-sm text-muted">
                   Your name

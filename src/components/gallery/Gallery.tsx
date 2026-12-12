@@ -57,7 +57,7 @@ export function Gallery({ groups, initial = 12 }: { groups: GalleryGroup[]; init
       </div>
 
       {/* Masonry grid */}
-      <div key={tab} className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <div key={tab} className="mt-6 columns-2 gap-2.5 sm:mt-8 sm:gap-4 lg:columns-3">
         {shown.map((item, i) => (
           <motion.button
             key={`${item.title}-${i}`}
@@ -68,7 +68,7 @@ export function Gallery({ groups, initial = 12 }: { groups: GalleryGroup[]; init
             transition={{ type: "spring", stiffness: 200, damping: 24, delay: (i % 3) * 0.08 }}
             whileHover={{ y: -8 }}
             whileTap={{ scale: 0.97 }}
-            className="group glass shine glow mb-4 block w-full break-inside-avoid rounded-[24px] p-2 text-left"
+            className="group glass shine glow mb-2.5 block w-full break-inside-avoid rounded-[18px] p-1.5 text-left sm:mb-4 sm:rounded-[24px] sm:p-2"
           >
             <div className="relative">
               <Media item={item} />
@@ -76,16 +76,16 @@ export function Gallery({ groups, initial = 12 }: { groups: GalleryGroup[]; init
                 ⤢
               </span>
               {item.media.type === "video" && (
-                <span className="glass-dark absolute top-3 left-3 rounded-full px-3 py-1 text-[11px]" aria-hidden="true">
+                <span className="glass-dark absolute top-2 left-2 rounded-full px-2 py-0.5 text-[10px] sm:top-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px]" aria-hidden="true">
                   ▶ {item.category}
                 </span>
               )}
             </div>
-            <div className="flex items-baseline justify-between gap-3 px-2 pt-3 pb-1.5">
-              <span className="text-[15px] leading-snug">{item.title}</span>
-              <span className="shrink-0 text-xs text-muted">{item.brand ?? kindLabel[item.media.type]}</span>
+            <div className="flex items-baseline justify-between gap-3 px-1.5 pt-2 pb-1 sm:px-2 sm:pt-3 sm:pb-1.5">
+              <span className="text-[13px] leading-snug sm:text-[15px]">{item.title}</span>
+              <span className="hidden shrink-0 text-xs text-muted sm:inline">{item.brand ?? kindLabel[item.media.type]}</span>
             </div>
-            <span className="block px-2 pb-1 text-xs text-violet">{item.category}</span>
+            <span className="block px-1.5 pb-1 text-[11px] text-violet sm:px-2 sm:text-xs">{item.category}</span>
           </motion.button>
         ))}
       </div>

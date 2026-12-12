@@ -7,7 +7,13 @@ import { CountUp, Magnetic, PopIn, SplitWords, Tilt } from "../motion";
 import { Reveal } from "../Reveal";
 import { WorkReel } from "./WorkReel";
 // Positions of the floating glass badges around the portrait.
-const badgeSpots = ["-left-20 top-[2%]", "-right-16 top-[16%]", "-left-24 top-[60%]", "-right-20 top-[78%]"];
+// Outside the frame where there is room (tablet single column, wide desktop); tucked in on 1024px laptops.
+const badgeSpots = [
+  "-left-20 lg:-left-2 xl:-left-20 top-[2%]",
+  "-right-16 lg:-right-2 xl:-right-16 top-[16%]",
+  "-left-24 lg:-left-2 xl:-left-24 top-[60%]",
+  "-right-20 lg:-right-2 xl:-right-20 top-[78%]",
+];
 
 export function Hero() {
   return (

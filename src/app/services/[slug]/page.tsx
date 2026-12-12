@@ -78,7 +78,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <div className="grid grid-cols-2 border-b border-line md:grid-cols-4">
             {page.stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 60} className={`py-10 pr-6 ${i % 2 ? "pl-6 md:pl-0" : ""}`}>
-                <CountUp value={s.value} className="text-gradient block font-serif text-5xl leading-none md:text-6xl" />
+                <CountUp value={s.value} className="text-gradient block font-serif text-4xl leading-none whitespace-nowrap sm:text-5xl md:text-6xl" />
                 <div className="mt-2 text-sm text-muted">{s.label}</div>
               </Reveal>
             ))}

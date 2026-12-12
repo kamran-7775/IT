@@ -23,6 +23,14 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+  /* Safety net: decorative glows / floating badges never cause sideways scrolling */
+  overflow-x: clip;
+}
+
+/* Grid and flex children may shrink below their content (stops wide tables/designs stretching a column on phones) */
+.grid > *,
+.flex > * {
+  min-width: 0;
 }
 
 ::selection {

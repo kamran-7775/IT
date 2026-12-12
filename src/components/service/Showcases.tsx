@@ -33,8 +33,8 @@ function Photo({
 
 function Table({ head, rows, highlight }: { head: string[]; rows: string[][]; highlight?: number }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[520px] text-[15px]">
+    <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
+      <table className="w-full min-w-[520px] text-sm md:text-[15px]">
         <thead>
           <tr className="border-b border-white/25 text-left text-xs tracking-widest text-muted uppercase">
             {head.map((h, i) => (

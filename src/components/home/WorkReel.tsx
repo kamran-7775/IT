@@ -59,7 +59,7 @@ export function WorkReel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         {/* Copy + switcher */}
         <div>
           <span className="eyebrow">A taste of the work</span>
@@ -110,7 +110,7 @@ export function WorkReel() {
 
         {/* 3D deck */}
         <div
-          className="relative mx-auto flex w-full items-start justify-center overflow-x-clip [--h:clamp(280px,62vw,470px)]"
+          className="relative mx-auto flex w-full items-start justify-center overflow-x-clip [--h:clamp(210px,58vw,470px)]"
           style={{ height: "calc(var(--h) + 90px)", perspective: "1600px", perspectiveOrigin: "40% 40%" }}
         >
           <div className="relative" style={{ height: "var(--h)", width: "var(--h)", marginRight: "calc(var(--h) * 0.35)", transformStyle: "preserve-3d" }}>
