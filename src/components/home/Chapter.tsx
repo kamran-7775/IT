@@ -1,0 +1,86 @@
+import Link from "next/link";
+import type { ServicePage } from "@/content/services";
+import { featured, galleries } from "@/content/gallery";
+import { GalleryMedia } from "../gallery/GalleryMedia";
+import { Reveal } from "../Reveal";
+
+/**
+ * One service as a chapter of the scrolling portfolio on the home page:
+ * intro + highlights on one side, a gallery of work on the other,
+ * and a link to the full service page.
+ */
+export function Chapter({ page, index, total }: { page: ServicePage; index: number; total: number }) {
+  const flip = index % 2 === 1;
+  const href = `/services/${page.slug}`;
+  const all = galleries[page.slug] ?? [];
+  const picks = (featured[page.slug] ?? [0, 1, 2]).map((n) => all[n]).filter(Boolean);
+
+  return (
+    <section id={page.slug} className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-20 md:px-6 md:py-28">
+      <div className="glow glass relative overflow-hidden rounded-[36px] p-5 md:p-8">
+        <span className={`pointer-events-none absolute -top-10 font-serif text-[260px] leading-none text-white/[0.03] select-none ${flip ? "left-6" : "right-6"}`} aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div className={`grid gap-8 lg:grid-cols-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
+          {/* Text */}
+          <div className="flex flex-col justify-between gap-10 p-2 md:p-4 lg:col-span-5">
+            <Reveal>
+              <div className="flex items-baseline justify-between text-[13px] text-muted">
+                <span className="text-violet tabular-nums">
+                  {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                </span>
+                <span>{page.eyebrow}</span>
+              </div>
+              <h2 className="mt-8 font-serif text-5xl leading-[0.95] md:text-7xl">{page.label}</h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted">{page.teaser}</p>
+            </Reveal>
+
+            <Reveal delay={80}>
+              <ul className="grid grid-cols-2 gap-2">
+                {page.included.slice(0, 4).map((it) => (
+                  <li key={it.title} className="shine flex items-center gap-2 rounded-2xl border border-line bg-white/[0.03] px-4 py-3 text-sm">
+                    <span className="size-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#8fb0ff] to-[#e2a8ff]" aria-hidden="true" />
+                    {it.title}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 grid grid-cols-2 gap-2">
+                {page.stats.slice(0, 2).map((s) => (
+                  <div key={s.label} className="px-1">
+                    <div className="text-gradient font-serif text-4xl leading-none">{s.value}</div>
+                    <div className="mt-1 text-xs text-muted">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+              <Link href={href} className="btn-primary mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium text-white">
+                Explore {page.label} →
+              </Link>
+            </Reveal>
+          </div>
+
+          {/* Client work for this service */}
+          <div className="lg:col-span-7">
+            <div className="columns-2 gap-3">
+              {picks.map((item, i) => (
+                <Reveal key={item.title + i} delay={i * 80} className="mb-3 break-inside-avoid">
+                  <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[20px]">
+                    <div className="transition duration-[1.2s] ease-out group-hover:scale-[1.03]">
+                      <GalleryMedia item={item} sizes="(min-width: 1024px) 340px, 50vw" />
+                    </div>
+                    <span className="glass-dark absolute inset-x-3 bottom-3 rounded-2xl px-3 py-2 text-xs">
+                      {item.title}
+                      {item.brand && <span className="text-white/60"> · {item.brand}</span>}
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+            <Link href={`${href}#gallery`} className="link-draw mt-1 inline-block text-sm text-muted">
+              View all {all.length} pieces in the {page.label} gallery →
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
