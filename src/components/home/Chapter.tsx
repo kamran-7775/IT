@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ServicePage } from "@/content/services";
-import { featured, galleries } from "@/content/gallery";
+import { featuredBuiltIns, getOverrides } from "@/lib/builtins";
+import { getGallery } from "@/lib/uploads";
 import { GalleryMedia } from "../gallery/GalleryMedia";
 import { Item, Lift, Parallax, SplitWords, Stagger } from "../motion";
 import { Reveal } from "../Reveal";
@@ -10,11 +11,11 @@ import { Reveal } from "../Reveal";
  * intro + highlights on one side, a gallery of work on the other,
  * and a link to the full service page.
  */
-export function Chapter({ page, index, total }: { page: ServicePage; index: number; total: number }) {
+export async function Chapter({ page, index, total }: { page: ServicePage; index: number; total: number }) {
   const flip = index % 2 === 1;
   const href = `/services/${page.slug}`;
-  const all = galleries[page.slug] ?? [];
-  const picks = (featured[page.slug] ?? [0, 1, 2]).map((n) => all[n]).filter(Boolean);
+  const all = await getGallery(page.slug);
+  const picks = featuredBuiltIns(page.slug, await getOverrides());
 
   return (
     <section id={page.slug} className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-20 md:px-6 md:py-28">

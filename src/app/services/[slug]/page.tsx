@@ -9,8 +9,10 @@ import { Reveal } from "@/components/Reveal";
 import { CountUp, Lift, SplitWords } from "@/components/motion";
 import { showcases } from "@/components/service/Showcases";
 import { ServiceGallery } from "@/components/gallery/WorkGallery";
-import { featured, galleries, ratioValue } from "@/content/gallery";
+import { ratioValue } from "@/content/gallery";
+import { featuredBuiltIns, getOverrides } from "@/lib/builtins";
 import { GalleryMedia } from "@/components/gallery/GalleryMedia";
+import { getGallery } from "@/lib/uploads";
 import { getServicePage, servicePages } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -33,7 +35,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const Showcase = showcases[page.showcase];
   const index = servicePages.findIndex((s) => s.slug === page.slug);
   const next = servicePages[(index + 1) % servicePages.length];
-  const heroWork = (featured[page.slug] ?? []).map((n) => galleries[page.slug]?.[n]).filter((x) => x !== undefined);
+  const galleryCount = (await getGallery(page.slug)).length;
+  const heroWork = featuredBuiltIns(page.slug, await getOverrides());
 
   return (
     <>
@@ -87,7 +90,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         {/* Gallery */}
         <section id="gallery" className="mx-auto max-w-[1240px] scroll-mt-28 px-4 pt-24 md:px-6 md:pt-32">
-          <Label n="01" note="Sample brands — concept work">{`Gallery — ${galleries[page.slug]?.length ?? 0} pieces`}</Label>
+          <Label n="01" note="Sample brands — concept work">{`Gallery — ${galleryCount} pieces`}</Label>
           <Reveal>
             <h2 className="mt-8 mb-10 max-w-3xl font-serif text-5xl leading-[0.95] md:text-6xl">
               <SplitWords text="The work, up close." accent="work," />

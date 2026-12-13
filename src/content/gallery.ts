@@ -2,6 +2,8 @@
 // media.type: "design" = sample design built in code (components/designs/Designs.tsx),
 //             "image"  = a photo (add it in content/images.ts),
 //             "video"  = a clip in /public/videos.
+// Photos and videos uploaded from /admin are stored on Cloudinary and added in front of these
+// automatically (see lib/uploads.ts) — no need to list them here.
 // ratio sets the card shape.
 
 import type { StaticImageData } from "next/image";
@@ -9,6 +11,17 @@ import type { DesignKey } from "@/components/designs/Designs";
 import { img, reels } from "./images";
 
 export type Ratio = "square" | "portrait" | "tall" | "story" | "landscape" | "video" | "card" | "pin" | "wide";
+
+/** The card shape closest to a picture's real width and height. */
+export function nearestRatio(width: number, height: number): Ratio {
+  if (!width || !height) return "square";
+  const r = width / height;
+  let best: Ratio = "square";
+  for (const [key, value] of Object.entries(ratioValue) as [Ratio, number][]) {
+    if (Math.abs(Math.log(r / value)) < Math.abs(Math.log(r / ratioValue[best]))) best = key;
+  }
+  return best;
+}
 
 export const ratioValue: Record<Ratio, number> = {
   square: 1,
@@ -22,9 +35,24 @@ export const ratioValue: Record<Ratio, number> = {
   wide: 16 / 7,
 };
 
+/** Frame sizes the admin can choose for an upload ("auto" = use the file's own shape). */
+export const frameOptions: { value: Ratio; label: string; hint: string }[] = [
+  { value: "story", label: "9:16", hint: "Reel · Story · TikTok" },
+  { value: "portrait", label: "4:5", hint: "Instagram post" },
+  { value: "square", label: "1:1", hint: "Square" },
+  { value: "tall", label: "3:4", hint: "Flyer · Poster" },
+  { value: "pin", label: "2:3", hint: "Pinterest" },
+  { value: "landscape", label: "4:3", hint: "Landscape" },
+  { value: "video", label: "16:9", hint: "YouTube · Wide" },
+];
+
+export const isRatio = (v: unknown): v is Ratio => typeof v === "string" && v in ratioValue;
+
 export type GalleryMedia =
   | { type: "design"; key: DesignKey }
   | { type: "image"; src: StaticImageData; alt: string }
+  // Uploaded from /admin: a ready-made Cloudinary URL with a srcSet of sizes.
+  | { type: "photo"; src: string; srcSet: string; alt: string }
   | { type: "video"; src: string; poster: string };
 
 export type GalleryItem = {

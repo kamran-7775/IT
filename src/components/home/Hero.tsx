@@ -5,7 +5,7 @@ import { reels } from "@/content/images";
 import { Reel } from "../Reel";
 import { CountUp, Magnetic, PopIn, SplitWords, Tilt } from "../motion";
 import { Reveal } from "../Reveal";
-import { WorkReel } from "./WorkReel";
+import { HomeDeck } from "./HomeDeck";
 // Positions of the floating glass badges around the portrait.
 // Outside the frame where there is room (tablet single column, wide desktop); tucked in on 1024px laptops.
 const badgeSpots = [
@@ -126,7 +126,7 @@ export function Hero() {
         </ul>
       </div>
 
-      <WorkReel />
+      <HomeDeck />
 
       {/* Quick jump to each chapter of the portfolio below */}
       <div className="mx-auto mt-12 flex max-w-[1240px] flex-wrap justify-center gap-2 px-4">

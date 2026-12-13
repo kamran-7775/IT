@@ -24,6 +24,18 @@ export function GalleryMedia({ item, large = false, sizes }: { item: GalleryItem
           className="object-cover"
         />
       )}
+      {m.type === "photo" && (
+        // eslint-disable-next-line @next/next/no-img-element -- Cloudinary already resizes and compresses uploads
+        <img
+          src={m.src}
+          srcSet={m.srcSet}
+          alt={m.alt}
+          sizes={sizes ?? (large ? "90vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw")}
+          loading={large ? "eager" : "lazy"}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
       {m.type === "video" && (
         <Reel src={m.src} poster={m.poster} label={item.title} controls={large} className="absolute inset-0" />
       )}

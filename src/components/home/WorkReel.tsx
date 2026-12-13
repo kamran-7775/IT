@@ -4,38 +4,43 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { SplitWords } from "../motion";
-import { designs, type DesignKey } from "../designs/Designs";
+import { ratioValue } from "@/content/gallery";
+import type { DeckCard } from "@/lib/deck";
+import { GalleryMedia } from "../gallery/GalleryMedia";
 
-type Piece = { k: DesignKey; kind: string; title: string; brand: string; ratio: number; href: string };
-
-// Just four pieces — one of each kind — cycling through a 3D spotlight deck.
-const pieces: Piece[] = [
-  { k: "logoHayaa", kind: "Logo", title: "Brand identity", brand: "Hayaa", ratio: 1, href: "/services/graphic-design#gallery" },
-  { k: "flyerCafe", kind: "Flyer", title: "Grand opening flyer", brand: "Saffron & Sage", ratio: 3 / 4, href: "/services/graphic-design#gallery" },
-  { k: "postNoorah", kind: "Post", title: "Product launch post", brand: "Noorah", ratio: 1, href: "/services/social-media-marketing#gallery" },
-  { k: "captionsReel", kind: "Video", title: "Reel with animated captions", brand: "Bakery", ratio: 9 / 16, href: "/services/video-editing#gallery" },
-];
+// The four cards are chosen in /admin → Home page (defaults live in lib/deck.ts).
+type Piece = DeckCard & { ratio: number };
 
 const STEP = 3600;
 
 // Set while the front card is being swiped, so the swipe doesn't also open the link.
 let dragged = false;
 
-// Where each card sits, by how far it is behind the front card (0 = front, 3 = just left).
+// Where each card sits, by how far it is behind the front card (0 = front, 3 = the one that just left).
+// --h is the height of the frame every card fits inside; back cards peek out neatly to the right.
 const spots = [
-  "translate3d(0,0,0) rotateY(0deg) rotateZ(0deg) scale(1)",
-  "translate3d(calc(var(--h)*0.3),calc(var(--h)*-0.06),-120px) rotateY(-12deg) rotateZ(5deg) scale(.88)",
-  "translate3d(calc(var(--h)*0.52),calc(var(--h)*-0.12),-240px) rotateY(-16deg) rotateZ(9deg) scale(.76)",
-  "translate3d(calc(var(--h)*-0.6),calc(var(--h)*0.02),-120px) rotateY(20deg) rotateZ(-10deg) scale(.8)",
+  "translate3d(0,0,0) rotateZ(0deg) scale(1)",
+  "translate3d(calc(var(--h)*0.15),calc(var(--h)*-0.035),-80px) rotateZ(4deg) scale(.92)",
+  "translate3d(calc(var(--h)*0.29),calc(var(--h)*-0.07),-160px) rotateZ(8deg) scale(.84)",
+  "translate3d(calc(var(--h)*-0.42),calc(var(--h)*0.04),-80px) rotateZ(-9deg) scale(.9)",
 ];
+// Back cards stay solid (no see-through ghosting) and simply get darker with depth.
 const looks = [
   { opacity: 1, filter: "none", zIndex: 40 },
-  { opacity: 0.75, filter: "saturate(.8) brightness(.75)", zIndex: 30 },
-  { opacity: 0.4, filter: "saturate(.6) brightness(.6)", zIndex: 20 },
-  { opacity: 0, filter: "blur(6px)", zIndex: 10 },
+  { opacity: 1, filter: "brightness(.55) saturate(.85)", zIndex: 30 },
+  { opacity: 1, filter: "brightness(.35) saturate(.7)", zIndex: 20 },
+  { opacity: 0, filter: "brightness(.5)", zIndex: 10 },
 ];
 
-export function WorkReel() {
+// Every piece fits a 4:5 frame: wide pieces fill its width, tall ones fill its height.
+const FRAME = 0.8;
+const cardSize = (ratio: number) =>
+  ratio >= FRAME
+    ? { width: `calc(var(--h) * ${FRAME})`, height: `calc(var(--h) * ${FRAME / ratio})` }
+    : { width: `calc(var(--h) * ${ratio})`, height: "var(--h)" };
+
+export function WorkReel({ cards }: { cards: DeckCard[] }) {
+  const pieces: Piece[] = cards.map((c) => ({ ...c, ratio: ratioValue[c.item.ratio] }));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -46,9 +51,9 @@ export function WorkReel() {
       setActive((a) => (a + 1) % pieces.length);
     }, STEP);
     return () => window.clearInterval(id);
-  }, [paused, active]);
+  }, [paused, active, pieces.length]);
 
-  const current = pieces[active];
+  const current = pieces[active] ?? pieces[0];
 
   return (
     <section
@@ -75,7 +80,7 @@ export function WorkReel() {
               const on = i === active;
               return (
                 <button
-                  key={p.k}
+                  key={i}
                   type="button"
                   role="tab"
                   aria-selected={on}
@@ -92,7 +97,7 @@ export function WorkReel() {
                   )}
                   <span className="relative text-xs tabular-nums text-violet">0{i + 1}</span>
                   <span className="relative mt-1 block font-serif text-2xl leading-none">{p.kind}</span>
-                  <span className="relative mt-1 block truncate text-xs text-muted">{p.brand}</span>
+                  <span className="relative mt-1 block truncate text-xs text-muted">{p.brand || p.title}</span>
                   <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
                     {on && (
                       <span
@@ -108,76 +113,76 @@ export function WorkReel() {
           </div>
         </div>
 
-        {/* 3D deck */}
-        <div
-          className="relative mx-auto flex w-full items-start justify-center overflow-x-clip [--h:clamp(210px,58vw,470px)]"
-          style={{ height: "calc(var(--h) + 90px)", perspective: "1600px", perspectiveOrigin: "40% 40%" }}
-        >
-          <div className="relative" style={{ height: "var(--h)", width: "var(--h)", marginRight: "calc(var(--h) * 0.35)", transformStyle: "preserve-3d" }}>
-            <div className="deck-halo pointer-events-none absolute inset-[10%] rounded-full opacity-30 blur-[90px]" aria-hidden="true" />
-            {pieces.map((p, i) => {
-              const off = (i - active + pieces.length) % pieces.length;
-              const D = designs[p.k];
-              return (
-                <Link
-                  key={p.k}
-                  href={p.href}
-                  tabIndex={off === 0 ? undefined : -1}
-                  aria-hidden={off !== 0}
-                  aria-label={`${p.kind} — ${p.title}, ${p.brand}. Open gallery`}
-                  draggable={false}
-                  onClick={(e) => {
-                    if (dragged) e.preventDefault();
-                    dragged = false;
-                  }}
-                  className="glow glass-strong absolute top-1/2 left-1/2 block rounded-[26px] p-2 will-change-transform"
-                  style={{
-                    position: "absolute",
-                    height: "var(--h)",
-                    aspectRatio: String(p.ratio),
-                    marginTop: "calc(var(--h) / -2)",
-                    marginLeft: `calc(var(--h) * ${p.ratio} / -2)`,
-                    transform: spots[off],
-                    transition: "transform 900ms cubic-bezier(.2,.8,.2,1), opacity 700ms ease, filter 700ms ease",
-                    pointerEvents: off === 0 ? "auto" : "none",
-                    ...looks[off],
-                  }}
-                >
-                  <motion.div
-                    className="relative h-full w-full cursor-grab overflow-hidden rounded-[19px] active:cursor-grabbing"
-                    drag={off === 0 ? "x" : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.6}
-                    onDragStart={() => {
-                      dragged = true;
+        {/* 3D deck — sized from its own column width, so it never spills or gets cut off */}
+        <div className="@container w-full">
+          <div
+            className="relative flex justify-center [--h:min(470px,80cqw)]"
+            style={{ height: "calc(var(--h) * 1.08 + 92px)", paddingTop: "calc(var(--h) * 0.08)", perspective: "1600px" }}
+          >
+            {/* The fan is a little wider on the right, so nudge it left to sit visually centred */}
+            <div className="relative" style={{ height: "var(--h)", width: `calc(var(--h) * ${FRAME})`, transform: "translateX(calc(var(--h) * -0.12))", transformStyle: "preserve-3d" }}>
+              <div className="deck-halo pointer-events-none absolute inset-[5%] rounded-full opacity-30 blur-[90px]" aria-hidden="true" />
+              {pieces.map((p, i) => {
+                const off = (i - active + pieces.length) % pieces.length;
+                return (
+                  <Link
+                    key={i}
+                    href={p.href}
+                    tabIndex={off === 0 ? undefined : -1}
+                    aria-hidden={off !== 0}
+                    aria-label={`${p.kind} — ${p.title}${p.brand ? `, ${p.brand}` : ""}. Open gallery`}
+                    draggable={false}
+                    onClick={(e) => {
+                      if (dragged) e.preventDefault();
+                      dragged = false;
                     }}
-                    onDragEnd={(_, info) => {
-                      if (info.offset.x < -60) setActive((a) => (a + 1) % pieces.length);
-                      else if (info.offset.x > 60) setActive((a) => (a - 1 + pieces.length) % pieces.length);
+                    className={`absolute top-1/2 left-1/2 block rounded-[24px] border border-white/15 bg-[#0d0d2a] p-1.5 will-change-transform ${off === 0 ? "glow shadow-[0_40px_80px_-30px_rgb(20_10_60/0.9)]" : "shadow-[0_20px_50px_-25px_rgb(0_0_0/0.8)]"}`}
+                    style={{
+                      ...cardSize(p.ratio),
+                      transform: `translate(-50%, -50%) ${spots[off]}`,
+                      transition: "transform 900ms cubic-bezier(.2,.8,.2,1), opacity 600ms ease, filter 700ms ease",
+                      pointerEvents: off === 0 ? "auto" : "none",
+                      ...looks[off],
                     }}
-                    whileHover={off === 0 ? { scale: 1.02 } : undefined}
-                    transition={{ type: "spring", stiffness: 260, damping: 22 }}
                   >
-                    <D />
-                  </motion.div>
-                </Link>
-              );
-            })}
+                    <motion.div
+                      className="relative h-full w-full cursor-grab overflow-hidden rounded-[18px] active:cursor-grabbing"
+                      drag={off === 0 ? "x" : false}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.6}
+                      onDragStart={() => {
+                        dragged = true;
+                      }}
+                      onDragEnd={(_, info) => {
+                        if (info.offset.x < -60) setActive((a) => (a + 1) % pieces.length);
+                        else if (info.offset.x > 60) setActive((a) => (a - 1 + pieces.length) % pieces.length);
+                      }}
+                      whileHover={off === 0 ? { scale: 1.02 } : undefined}
+                      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                    >
+                      <div className="pointer-events-none absolute inset-0 flex items-center">
+                        <GalleryMedia item={p.item} sizes="(min-width: 1024px) 480px, 80vw" />
+                      </div>
+                    </motion.div>
+                  </Link>
+                );
+              })}
 
-            {/* Caption for the front card */}
-            <div className="glass-strong absolute top-[calc(100%+28px)] left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-5 pl-2 whitespace-nowrap" aria-live="polite">
+            </div>
+            {/* Caption for the front card, centred under the whole deck */}
+            <div className="glass-strong absolute bottom-2 left-1/2 z-50 flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-5 pl-2 whitespace-nowrap" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
-                  key={current.k}
-                  className="flex items-center gap-3"
+                  key={active}
+                  className="flex min-w-0 items-center gap-3"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <span className="rounded-full bg-gradient-to-r from-[#5b7cff] to-[#8b5cf6] px-3 py-1 text-xs font-medium text-white">{current.kind}</span>
-                  <span className="text-sm">
-                    {current.title} <span className="text-muted">· {current.brand}</span>
+                  <span className="shrink-0 rounded-full bg-gradient-to-r from-[#5b7cff] to-[#8b5cf6] px-3 py-1 text-xs font-medium text-white">{current.kind}</span>
+                  <span className="truncate text-sm">
+                    {current.title} {current.brand && <span className="text-muted">· {current.brand}</span>}
                   </span>
                 </motion.span>
               </AnimatePresence>

@@ -8,7 +8,7 @@ import { ratioValue, type GalleryItem } from "@/content/gallery";
 
 export type GalleryGroup = { label: string; items: GalleryItem[]; href?: string };
 
-const kindLabel = { design: "Design", image: "Photo", video: "Video" } as const;
+const kindLabel = { design: "Design", image: "Photo", photo: "Photo", video: "Video" } as const;
 
 export function Gallery({ groups, initial = 12 }: { groups: GalleryGroup[]; initial?: number }) {
   const [tab, setTab] = useState(0);
