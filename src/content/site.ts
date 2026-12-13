@@ -2,14 +2,16 @@
 
 import type { StaticImageData } from "next/image";
 
-// HERO PHOTO: save your photo as src/assets/images/portrait.jpg, then replace `null` below with:
-//   portrait: portraitPhoto,
-// and uncomment the import line under it.
-// import portraitPhoto from "@/assets/images/portrait.jpg";
-const portrait: StaticImageData | null = null;
+// HERO PHOTO: Amna's cut-out portrait (full picture on desktop) and a head-and-shoulders crop
+// (round profile picture on phones and tablets). Set portrait to null to show the placeholder instead.
+import portraitPhoto from "@/assets/images/portrait.png";
+import portraitFacePhoto from "@/assets/images/portrait-face.png";
+const portrait: StaticImageData | null = portraitPhoto;
+const portraitFace: StaticImageData | null = portraitFacePhoto;
 
 export const site = {
   portrait,
+  portraitFace,
   name: "Amna Naveed",
   firstName: "Amna",
   role: "IT Manager at DEPLLC · Digital marketer & creative",
