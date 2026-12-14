@@ -90,7 +90,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         {/* Gallery */}
         <section id="gallery" className="mx-auto max-w-[1240px] scroll-mt-28 px-4 pt-24 md:px-6 md:pt-32">
-          <Label n="01" note="Sample brands — concept work">{`Gallery — ${galleryCount} pieces`}</Label>
+          <Label n="01" note="Shown on sample brands">{`Gallery — ${galleryCount} pieces`}</Label>
           <Reveal>
             <h2 className="mt-8 mb-10 max-w-3xl font-serif text-5xl leading-[0.95] md:text-6xl">
               <SplitWords text="The work, up close." accent="work," />
@@ -117,7 +117,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         {/* Showcase */}
         <section className="mx-auto max-w-[1240px] px-4 pb-24 md:px-6 md:pb-32">
-          <Label n="03" note="Concept work — photos are placeholders">{page.showcaseTitle}</Label>
+          <Label n="03" note="Concept work on sample photos">{page.showcaseTitle}</Label>
           <Reveal>
             <p className="mt-6 mb-14 max-w-2xl text-lg leading-relaxed text-muted">{page.showcaseIntro}</p>
           </Reveal>
@@ -150,7 +150,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <div className={`grid gap-6 rounded-[28px] p-7 md:grid-cols-12 md:items-baseline md:p-9 ${p.featured ? "glow glass-strong" : "glass"}`}>
                 <div className="md:col-span-3">
                   <h3 className="font-serif text-4xl">{p.name}</h3>
-                  {p.featured && <span className="mt-2 inline-block text-xs tracking-widest text-accent uppercase">Most chosen</span>}
+                  {p.featured && <span className="mt-2 inline-block text-xs tracking-widest text-accent uppercase">Recommended</span>}
                 </div>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] md:col-span-5">
                   {p.features.map((f) => (

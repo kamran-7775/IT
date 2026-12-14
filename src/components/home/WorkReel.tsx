@@ -72,7 +72,7 @@ export function WorkReel({ cards }: { cards: DeckCard[] }) {
             <SplitWords text="One logo. One flyer. One post. One reel." accent="One post. One reel." />
           </h2>
           <p className="mt-5 max-w-md text-muted">
-            Four pieces, four crafts — the same care goes into every brand. Swipe the cards, or tap one to see the full gallery.
+            Four pieces, four crafts, and the same care for every brand. Swipe the cards, or tap one to see the full gallery.
           </p>
 
           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2" role="tablist" aria-label="Featured pieces">

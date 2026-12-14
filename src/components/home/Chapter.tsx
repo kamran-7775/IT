@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ServicePage } from "@/content/services";
 import { featuredBuiltIns, getOverrides } from "@/lib/builtins";
 import { getGallery } from "@/lib/uploads";
+import { ratioValue } from "@/content/gallery";
 import { GalleryMedia } from "../gallery/GalleryMedia";
 import { Item, Lift, Parallax, SplitWords, Stagger } from "../motion";
 import { Reveal } from "../Reveal";
@@ -16,10 +17,18 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
   const href = `/services/${page.slug}`;
   const all = await getGallery(page.slug);
   const picks = featuredBuiltIns(page.slug, await getOverrides());
+  // Put each piece in whichever column is shorter so far, so the two columns end at about the same height
+  const columns: { item: (typeof picks)[number]; i: number }[][] = [[], []];
+  const heights = [0, 0];
+  picks.forEach((item, i) => {
+    const col = heights[0] <= heights[1] ? 0 : 1;
+    columns[col].push({ item, i });
+    heights[col] += 1 / ratioValue[item.ratio];
+  });
 
   return (
-    <section id={page.slug} className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-20 md:px-6 md:py-28">
-      <div className="glow glass relative overflow-hidden rounded-[36px] p-5 md:p-8">
+    <section id={page.slug} className="mx-auto max-w-[1240px] scroll-mt-28 px-4 py-3 md:px-6 md:py-4">
+      <div className="glow glass relative overflow-clip rounded-[28px] p-5 md:rounded-[36px] md:p-8">
         <Parallax speed={70} className={`pointer-events-none absolute -top-10 select-none ${flip ? "left-6" : "right-6"}`}>
           <span className="font-serif text-[260px] leading-none text-white/[0.04]" aria-hidden="true">
             {String(index + 1).padStart(2, "0")}
@@ -27,7 +36,7 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
         </Parallax>
         <div className={`grid gap-8 lg:grid-cols-12 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
           {/* Text */}
-          <div className="flex flex-col justify-between gap-10 p-2 md:p-4 lg:col-span-5">
+          <div className="flex flex-col gap-8 p-2 md:p-4 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <Reveal>
               <div className="flex items-baseline justify-between text-[13px] text-muted">
                 <span className="text-violet tabular-nums">
@@ -35,7 +44,7 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
                 </span>
                 <span>{page.eyebrow}</span>
               </div>
-              <h2 className="mt-8 font-serif text-5xl leading-[0.95] md:text-7xl">
+              <h2 className="mt-5 font-serif text-5xl leading-[0.95] md:text-7xl">
                 <SplitWords text={page.label} />
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted">{page.teaser}</p>
@@ -69,12 +78,9 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
           <div className="lg:col-span-7">
             {/* Two hand-balanced columns (CSS columns mis-measure animated items on phones) */}
             <div className="grid grid-cols-2 items-start gap-2.5 sm:gap-3">
-              {[0, 1].map((col) => (
+              {columns.map((column, col) => (
                 <div key={col} className="flex flex-col gap-2.5 sm:gap-3">
-                  {picks
-                    .map((item, i) => ({ item, i }))
-                    .filter(({ i }) => i % 2 === col)
-                    .map(({ item, i }) => (
+                  {column.map(({ item, i }) => (
                       <Reveal key={item.title + i} delay={i * 120} y={60} scale={0.94}>
                         <Lift>
                           <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[16px] sm:rounded-[20px]">

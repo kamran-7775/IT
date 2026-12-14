@@ -4,6 +4,7 @@ import { img, reels } from "@/content/images";
 import { Reel } from "../Reel";
 import { designs, type DesignKey } from "../designs/Designs";
 import { Reveal } from "../Reveal";
+import { AfterEffectsIcon, AuditionIcon, CanvaIcon, CapCutIcon, DaVinciIcon, PremiereIcon } from "../ToolIcons";
 
 function Photo({
   src,
@@ -96,15 +97,14 @@ function Social() {
       </Reveal>
 
       <Reveal id="paid">
-        <Sub note="Meta Ads · last 30 days · sample">Paid — campaign results</Sub>
+        <Sub note="Meta Ads · sample setup">Paid: how the campaigns are set up</Sub>
         <Table
-          head={["Campaign", "Objective", "Spend", "ROAS"]}
+          head={["Campaign", "Objective", "Who it reaches"]}
           rows={[
-            ["Prospecting — broad", "Sales", "Rs [XX]K", "[X.X]×"],
-            ["Retargeting — 30 days", "Sales", "Rs [XX]K", "[X.X]×"],
-            ["Lookalike 1%", "Leads", "Rs [XX]K", "[X.X]×"],
+            ["Prospecting, broad", "Sales", "New people who look like your customers"],
+            ["Retargeting, 30 days", "Sales", "Recent visitors and people who engaged"],
+            ["Lookalike 1%", "Leads", "People most similar to your buyers"],
           ]}
-          highlight={3}
         />
       </Reveal>
     </div>
@@ -115,32 +115,32 @@ function Digital() {
   return (
     <div className="grid gap-12 md:grid-cols-12">
       <Reveal className="md:col-span-5">
-        <Photo src={img.coffeeTable} alt="Coffee cups and cake on a café table" ratio="aspect-[4/5]" caption="Case: neighbourhood café, local SEO" sizes="(min-width: 768px) 40vw, 100vw" />
+        <Photo src={img.coffeeTable} alt="Coffee cups and cake on a café table" ratio="aspect-[4/5]" caption="Example: a neighbourhood café, local SEO" sizes="(min-width: 768px) 40vw, 100vw" />
       </Reveal>
       <div className="flex flex-col gap-14 md:col-span-6 md:col-start-7">
         <Reveal>
-          <Sub>From page three to the map pack</Sub>
+          <Sub>Getting a local café onto the map</Sub>
           <p className="leading-relaxed text-muted">
-            The café had great reviews but no presence on Google. I rebuilt the Business Profile, fixed the website&apos;s
-            basics, wrote location pages and set up a simple routine for collecting reviews.
+            A typical local SEO job: a café with good reviews but almost no presence on Google. The work is to rebuild the
+            Business Profile, fix the website&apos;s basics, write a page for each location and set up a simple routine for
+            collecting reviews.
           </p>
         </Reveal>
         <Reveal delay={80}>
           <Table
-            head={["Keyword", "Before", "After"]}
+            head={["Search", "Intent", "Page that should rank"]}
             rows={[
-              ["café in [area]", "#[XX]", "#[X]"],
-              ["best coffee [city]", "#[XX]", "#[X]"],
-              ["breakfast near me", "—", "#[X]"],
+              ["café near me", "Visit today", "Google Business Profile"],
+              ["best coffee in town", "Compare", "Home page"],
+              ["breakfast near me", "Visit today", "Menu page"],
             ]}
-            highlight={2}
           />
         </Reveal>
         <Reveal delay={140} className="grid grid-cols-3 gap-4 border-t border-white/25 pt-6">
           {[
-            ["+[XX]%", "calls from Google"],
-            ["+[XX]%", "direction requests"],
-            ["[XX]%", "email open rate"],
+            ["Calls", "from the Google listing"],
+            ["Visits", "from Maps directions"],
+            ["Opens", "on every email sent"],
           ].map(([v, l]) => (
             <div key={l}>
               <div className="font-serif text-4xl md:text-5xl">{v}</div>
@@ -240,8 +240,18 @@ function Video() {
         ))}
       </div>
       <Reveal className="mt-4 flex flex-wrap gap-2 text-sm">
-        {["Adobe Premiere Pro", "After Effects", "Canva", "CapCut", "DaVinci Resolve (colour)", "Audition (sound)"].map((t) => (
-          <span key={t} className="glass rounded-full px-4 py-2">
+        {(
+          [
+            ["Adobe Premiere Pro", PremiereIcon],
+            ["After Effects", AfterEffectsIcon],
+            ["Canva", CanvaIcon],
+            ["CapCut", CapCutIcon],
+            ["DaVinci Resolve (colour)", DaVinciIcon],
+            ["Audition (sound)", AuditionIcon],
+          ] as const
+        ).map(([t, Icon]) => (
+          <span key={t} className="glass inline-flex items-center gap-2 rounded-full py-1.5 pr-4 pl-2">
+            <Icon className="size-6 shrink-0" />
             {t}
           </span>
         ))}

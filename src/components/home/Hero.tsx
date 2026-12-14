@@ -34,11 +34,11 @@ export function Hero() {
           <Reveal delay={120}>
             {/* Justified so both edges of the paragraph line up; the last line stays left */}
             <p className="max-w-[560px] text-justify text-[15.5px] leading-[1.75] sm:text-lg sm:leading-relaxed text-muted hyphens-auto [text-align-last:left]">
-              With <span className="text-fg">{site.years} years</span> of experience, I help brands grow online with a clear
-              plan and creative work that looks the part. As <span className="text-fg">{site.currentRole}</span> at{" "}
-              <span className="text-fg">{site.company}</span> I keep systems and teams running smoothly, and alongside that I
-              run social media marketing (organic and paid), digital marketing, graphic design and video editing. Strategy,
-              creative and the systems behind them, all from one person who knows how they fit together.
+              For <span className="text-fg">{site.years} years</span> I&apos;ve worked at <span className="text-fg">{site.company}</span>, first as
+              a Team Lead and, for the last two years, as <span className="text-fg">{site.currentRole}</span>, leading the graphic design,
+              web development and SEO teams. Alongside that, I help brands grow online through social media marketing (organic and
+              paid), digital marketing, graphic design and video editing. You get the strategy, the creative work and the systems
+              behind them from one person who understands how they fit together.
             </p>
           </Reveal>
           {/* Phones: the two buttons side by side, one left and one right */}

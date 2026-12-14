@@ -14,7 +14,7 @@ const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"
 export const metadata: Metadata = {
   title: `${site.name} — Social Media, Design & Video`,
   description:
-    "Organic and paid social media marketing, digital marketing, graphic design and video editing.",
+    "Amna Naveed, IT Manager at DEPLLC, offers social media marketing (organic and paid), digital marketing, graphic design and video editing.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

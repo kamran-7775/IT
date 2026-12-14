@@ -87,7 +87,6 @@ export function Nav() {
           </div>
           <Link href="/#portfolio" className="rounded-full px-4 py-2.5 text-fg/85 transition hover:bg-white/10 hover:text-fg">Portfolio</Link>
           <Link href="/#experience" className="rounded-full px-4 py-2.5 text-fg/85 transition hover:bg-white/10 hover:text-fg">Experience</Link>
-          <Link href="/#about" className="rounded-full px-4 py-2.5 text-fg/85 transition hover:bg-white/10 hover:text-fg">About</Link>
           <a href="#contact" className="btn-primary ml-2 rounded-full px-5 py-2.5 font-medium text-white">
             Let&apos;s talk
           </a>
@@ -123,7 +122,6 @@ export function Nav() {
           ))}
           <Link href="/#portfolio" onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 font-serif text-3xl hover:bg-white/10">Portfolio</Link>
           <Link href="/#experience" onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 font-serif text-3xl hover:bg-white/10">Experience</Link>
-          <Link href="/#about" onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3 font-serif text-3xl hover:bg-white/10">About</Link>
           <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3 block rounded-2xl py-4 text-center font-medium text-white">
             Let&apos;s talk
           </a>

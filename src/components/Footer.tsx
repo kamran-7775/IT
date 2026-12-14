@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { servicePages } from "@/content/services";
 import { site } from "@/content/site";
+import { GmailIcon, LinkedInIcon, PhoneIcon, WhatsAppIcon } from "./ContactIcons";
 
 export function Footer() {
   return (
@@ -19,10 +20,23 @@ export function Footer() {
           </nav>
           <div className="flex flex-col gap-2.5 md:col-span-3">
             <span className="mb-2 text-xs tracking-widest text-muted uppercase">Elsewhere</span>
-            <a href="tel:+923164656966" className="link-draw self-start">{site.phone}</a>
-            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="link-draw self-start">WhatsApp</a>
+            <a href="tel:+923164656966" className="link-draw inline-flex items-center gap-2.5 self-start">
+              <PhoneIcon className="size-3.5" />
+              {site.phone}
+            </a>
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-2.5 self-start">
+              <WhatsAppIcon className="size-4" />
+              WhatsApp
+            </a>
+            <a href={`mailto:${site.email}`} className="link-draw inline-flex items-center gap-2.5 self-start break-all">
+              <GmailIcon className="size-4 shrink-0" />
+              {site.email}
+            </a>
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="link-draw self-start">{s.label}</a>
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="link-draw inline-flex items-center gap-2.5 self-start">
+                {s.label === "LinkedIn" && <LinkedInIcon className="size-4" />}
+                {s.label}
+              </a>
             ))}
           </div>
         </div>

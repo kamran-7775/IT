@@ -1,6 +1,5 @@
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { About } from "@/components/home/About";
 import { Chapter } from "@/components/home/Chapter";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
@@ -25,13 +24,13 @@ export default function Home() {
               <SplitWords text="Four crafts, one partner." accent="one partner." />
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-muted">
-              Flyers, business cards, posts, reels, ads, blogs, emails and more — filter by service and tap any piece to see it full size.
+              Flyers, business cards, posts, reels, ads, blogs, emails and more. Filter by service, and tap any piece to see it full size.
             </p>
           </Reveal>
           <div className="mx-auto mt-12 max-w-[1240px] px-4 md:px-6">
             <WorkGallery />
           </div>
-          <Reveal className="mx-auto mt-28 max-w-[1240px] px-4 text-center md:px-6">
+          <Reveal className="mx-auto mt-24 mb-6 max-w-[1240px] px-4 text-center md:mt-28 md:mb-8 md:px-6">
             <span className="eyebrow">Services</span>
             <h2 className="mt-4 font-serif text-5xl leading-none md:text-6xl">
               <SplitWords text="What I can do for you." accent="do for you." />
@@ -43,7 +42,6 @@ export default function Home() {
         </div>
 
         <Experience />
-        <About />
         <Contact />
       </main>
       <Footer />
