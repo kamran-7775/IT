@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { GalleryMedia } from "@/components/gallery/GalleryMedia";
 import { logout } from "./actions";
+import { ChapterEditor, type ChapterData } from "./ChapterEditor";
 import { HomeEditor, type DeckSlotData } from "./HomeEditor";
 import { Library } from "./Library";
 import { UploadForm } from "./UploadForm";
@@ -14,7 +15,7 @@ export type { AdminUpload };
 // The open screen lives in the URL hash (#upload, #all, #graphic-design…) so a reload keeps it.
 type View = "overview" | "upload" | "all" | string;
 
-type Props = { services: Service[]; uploads: AdminUpload[]; builtIns: AdminUpload[]; deck: DeckSlotData[]; deckCustom: boolean; siteName: string };
+type Props = { services: Service[]; uploads: AdminUpload[]; builtIns: AdminUpload[]; deck: DeckSlotData[]; deckCustom: boolean; chapters: ChapterData[]; chapterMax: number; siteName: string };
 
 export function Dashboard(props: Props) {
   return (
@@ -24,7 +25,7 @@ export function Dashboard(props: Props) {
   );
 }
 
-function Shell({ services, uploads, builtIns, deck, deckCustom, siteName }: Props) {
+function Shell({ services, uploads, builtIns, deck, deckCustom, chapters, chapterMax, siteName }: Props) {
   const [view, setViewState] = useState<View>("overview");
   const [menuOpen, setMenuOpen] = useState(false);
   const [uploadTo, setUploadTo] = useState<string | undefined>();
@@ -150,8 +151,9 @@ function Shell({ services, uploads, builtIns, deck, deckCustom, siteName }: Prop
 
           {view === "home" && (
             <>
-              <PageTitle title="Home page" subtitle="Choose the 4 cards in the “A taste of the work” section of the home page." />
+              <PageTitle title="Home page" subtitle="Choose the pictures shown in the “A taste of the work” and “What I can do for you.” sections." />
               <HomeEditor key={JSON.stringify(deck)} everything={everything} services={services} initial={deck} custom={deckCustom} onUpload={() => openUpload()} />
+              <ChapterEditor everything={everything} services={services} chapters={chapters} max={chapterMax} onUpload={openUpload} />
             </>
           )}
 

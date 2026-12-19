@@ -7,6 +7,7 @@ import { fetchUploads, UPLOADS_CACHE_TAG } from "@/lib/uploads";
 import { servicePages } from "@/content/services";
 import { isRatio } from "@/content/gallery";
 import { builtInEntries, readOverrides, saveOverrides } from "@/lib/builtins";
+import { CHAPTER_MAX } from "@/lib/chapters";
 import { DECK_SIZE, pieceIndex } from "@/lib/deck";
 
 export async function login(_prev: string | null, formData: FormData): Promise<string | null> {
@@ -55,7 +56,7 @@ function detailsContext(input: UploadDetails) {
   return { service, context: encodeContext({ service, category, title, brand, frame, alt: title }) };
 }
 
-export async function signUpload(input: UploadDetails): Promise<UploadSignature> {
+export async function signUpload(input: UploadDetails, saveAs?: "jpg" | "png"): Promise<UploadSignature> {
   await requireAdmin();
   const cfg = cloudinaryConfig();
   if (!cfg) throw new Error("Cloudinary keys are missing on the server.");
@@ -67,6 +68,8 @@ export async function signUpload(input: UploadDetails): Promise<UploadSignature>
     tags: `${UPLOAD_TAG},${service}`,
     context,
   };
+  // Files browsers can't show (HEIC, PSD, PDF…) are converted to a normal picture as they are saved.
+  if (saveAs === "jpg" || saveAs === "png") params.format = saveAs;
   return { cloudName: cfg.cloudName, apiKey: cfg.apiKey, params, signature: sign(params, cfg.apiSecret) };
 }
 
@@ -136,6 +139,28 @@ export async function deleteBuiltIn(id: string) {
   if (!o.deleted.includes(id)) o.deleted.push(id);
   o.hidden = o.hidden.filter((h) => h !== id);
   delete o.edits[id];
+  await saveOverrides(o);
+  updateTag(UPLOADS_CACHE_TAG);
+}
+
+/* ---------- Home page pictures beside each service ---------- */
+
+/** Saves which pieces show beside a service under "What I can do for you."; null goes back to the originals. */
+export async function saveChapter(slug: string, refs: string[] | null) {
+  await requireAdmin();
+  if (!servicePages.some((s) => s.slug === slug)) throw new Error("That service doesn't exist.");
+  const [uploads, o] = await Promise.all([fetchUploads(), readOverrides()]);
+  const chapters = { ...o.chapters };
+  if (refs === null) {
+    delete chapters[slug];
+  } else {
+    const unique = [...new Set(refs)];
+    if (!unique.length || unique.length > CHAPTER_MAX) throw new Error(`Choose 1 to ${CHAPTER_MAX} pictures.`);
+    const index = pieceIndex(uploads, o);
+    if (unique.some((ref) => !index.has(ref))) throw new Error("One of the pictures no longer exists. Reload the page and choose again.");
+    chapters[slug] = unique;
+  }
+  o.chapters = chapters;
   await saveOverrides(o);
   updateTag(UPLOADS_CACHE_TAG);
 }

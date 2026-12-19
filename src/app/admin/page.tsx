@@ -6,6 +6,7 @@ import { isAdmin, passwordIsSet } from "@/lib/admin-auth";
 import { cloudinaryConfig, imageUrl } from "@/lib/cloudinary";
 import { builtInCategories, fetchUploads, type Upload } from "@/lib/uploads";
 import { applyEdit, readOverrides, remainingBuiltIns, type Overrides } from "@/lib/builtins";
+import { CHAPTER_MAX, chapterPieces } from "@/lib/chapters";
 import { deckSlots, pieceIndex } from "@/lib/deck";
 import { servicePages } from "@/content/services";
 import { site } from "@/content/site";
@@ -121,7 +122,9 @@ async function AdminGate() {
   const index = pieceIndex(fresh, overrides);
   const deck = deckSlots(index, overrides).map((s) => ({ ref: s.ref, kind: s.kind, title: s.title ?? "" }));
 
-  return <Dashboard services={services} uploads={uploads} builtIns={builtIns} deck={deck} deckCustom={Boolean(overrides.deck)} siteName={site.name} />;
+  const chapters = servicePages.map((s) => ({ slug: s.slug, refs: chapterPieces(s.slug, fresh, overrides).map((p) => p.ref), custom: Boolean(overrides.chapters?.[s.slug]) }));
+
+  return <Dashboard services={services} uploads={uploads} builtIns={builtIns} deck={deck} deckCustom={Boolean(overrides.deck)} chapters={chapters} chapterMax={CHAPTER_MAX} siteName={site.name} />;
 }
 
 function Centered({ children }: { children: ReactNode }) {

@@ -15,6 +15,7 @@ export type Overrides = {
   deleted: string[];
   edits: Record<string, BuiltInEdit>;
   deck?: { ref: string; kind: string; title?: string }[]; // home page card deck (see lib/deck.ts)
+  chapters?: Record<string, string[]>; // home page pictures per service (see lib/chapters.ts)
 };
 
 const empty = (): Overrides => ({ hidden: [], deleted: [], edits: {} });
@@ -63,6 +64,7 @@ export async function readOverrides(): Promise<Overrides> {
     deleted: Array.isArray(data?.deleted) ? data.deleted : [],
     edits: data?.edits && typeof data.edits === "object" ? data.edits : {},
     deck: Array.isArray(data?.deck) ? data.deck : undefined,
+    chapters: data?.chapters && typeof data.chapters === "object" ? data.chapters : undefined,
   };
 }
 
@@ -95,7 +97,7 @@ export function visibleBuiltIns(slug: string, o: Overrides): GalleryItem[] {
 }
 
 /** The pieces that lead a service (hero collage, home-page chapter), skipping hidden and deleted ones. */
-export function featuredBuiltIns(slug: string, o: Overrides): GalleryItem[] {
+export function featuredBuiltInEntries(slug: string, o: Overrides): { id: string; item: GalleryItem }[] {
   const entries = builtInEntries(slug);
   const hidden = new Set([...o.hidden, ...o.deleted]);
   const picks = (featured[slug] ?? [0, 1, 2]).map((n) => entries[n]).filter((e) => e && !hidden.has(e.id));
@@ -104,5 +106,7 @@ export function featuredBuiltIns(slug: string, o: Overrides): GalleryItem[] {
     if (picks.length >= 3) break;
     if (!hidden.has(e.id) && !picks.includes(e)) picks.push(e);
   }
-  return picks.map((e) => applyEdit(e.item, o.edits[e.id]));
+  return picks.map((e) => ({ id: e.id, item: applyEdit(e.item, o.edits[e.id]) }));
 }
+
+export const featuredBuiltIns = (slug: string, o: Overrides): GalleryItem[] => featuredBuiltInEntries(slug, o).map((e) => e.item);

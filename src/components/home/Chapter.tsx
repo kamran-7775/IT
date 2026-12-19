@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ServicePage } from "@/content/services";
-import { featuredBuiltIns, getOverrides } from "@/lib/builtins";
-import { getGallery } from "@/lib/uploads";
+import { getOverrides } from "@/lib/builtins";
+import { chapterPieces } from "@/lib/chapters";
+import { getGallery, getUploads } from "@/lib/uploads";
 import { ratioValue } from "@/content/gallery";
 import { GalleryMedia } from "../gallery/GalleryMedia";
 import { Item, Lift, Parallax, SplitWords, Stagger } from "../motion";
@@ -16,14 +17,14 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
   const flip = index % 2 === 1;
   const href = `/services/${page.slug}`;
   const all = await getGallery(page.slug);
-  const picks = featuredBuiltIns(page.slug, await getOverrides());
+  const picks = chapterPieces(page.slug, await getUploads(), await getOverrides());
   // Put each piece in whichever column is shorter so far, so the two columns end at about the same height
-  const columns: { item: (typeof picks)[number]; i: number }[][] = [[], []];
+  const columns: { piece: (typeof picks)[number]; i: number }[][] = [[], []];
   const heights = [0, 0];
-  picks.forEach((item, i) => {
+  picks.forEach((piece, i) => {
     const col = heights[0] <= heights[1] ? 0 : 1;
-    columns[col].push({ item, i });
-    heights[col] += 1 / ratioValue[item.ratio];
+    columns[col].push({ piece, i });
+    heights[col] += 1 / ratioValue[piece.item.ratio];
   });
 
   return (
@@ -80,10 +81,10 @@ export async function Chapter({ page, index, total }: { page: ServicePage; index
             <div className="grid grid-cols-2 items-start gap-2.5 sm:gap-3">
               {columns.map((column, col) => (
                 <div key={col} className="flex flex-col gap-2.5 sm:gap-3">
-                  {column.map(({ item, i }) => (
-                      <Reveal key={item.title + i} delay={i * 120} y={60} scale={0.94}>
+                  {column.map(({ piece: { item, ref, service }, i }) => (
+                      <Reveal key={ref} delay={i * 120} y={60} scale={0.94}>
                         <Lift>
-                          <Link href={`${href}#gallery`} className="group shine relative block overflow-hidden rounded-[16px] sm:rounded-[20px]">
+                          <Link href={`/services/${service}#gallery`} className="group shine relative block overflow-hidden rounded-[16px] sm:rounded-[20px]">
                             <div className="transition duration-[1.2s] ease-out group-hover:scale-[1.03]">
                               <GalleryMedia item={item} sizes="(min-width: 1024px) 340px, 50vw" />
                             </div>

@@ -3,11 +3,13 @@
 import { useState, useTransition } from "react";
 import { frameOptions, nearestRatio, ratioValue } from "@/content/gallery";
 import { refreshUploads, signUpload } from "./actions";
+import { ACCEPT, fileKind, saveAs } from "./file-kind";
 import { field, FramePicker, Icon, mb, serviceIcon, serviceTint, useFeedback, type Frame, type Service } from "./ui";
 
 type QueueItem = {
   file: File;
   preview: string;
+  noPreview?: boolean; // the browser can't show this format (HEIC, PSD, PDF…)
   ratio?: number; // the file's own width / height, read from the preview
   progress: number;
   status: "waiting" | "uploading" | "done" | "error";
@@ -20,7 +22,7 @@ const MAX_VIDEO = 100 * 1024 * 1024;
 const NEW = "__new__";
 
 const fileTitle = (name: string) => name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
-const isVideo = (f: File) => f.type.startsWith("video/");
+const isVideo = (f: File) => fileKind(f) === "video";
 
 function uploadToCloudinary(file: File, sig: Awaited<ReturnType<typeof signUpload>>, onProgress: (p: number) => void) {
   return new Promise<void>((resolve, reject) => {
@@ -30,7 +32,7 @@ function uploadToCloudinary(file: File, sig: Awaited<ReturnType<typeof signUploa
     body.append("signature", sig.signature);
     for (const [k, v] of Object.entries(sig.params)) body.append(k, v);
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `https://api.cloudinary.com/v1_1/${sig.cloudName}/auto/upload`);
+    xhr.open("POST", `https://api.cloudinary.com/v1_1/${sig.cloudName}/${fileKind(file)}/upload`);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) return resolve();
@@ -85,8 +87,10 @@ export function UploadForm({ services, initialService, onDone }: { services: Ser
 
   const addFiles = (files: FileList | null) => {
     if (!files) return;
+    const skipped = [...files].filter((f) => !fileKind(f));
+    if (skipped.length) toast(`Not a photo or video: ${skipped.map((f) => f.name).join(", ")}`, "error");
     const items: QueueItem[] = [...files]
-      .filter((f) => f.type.startsWith("image/") || isVideo(f))
+      .filter((f) => fileKind(f))
       .map((file) => {
         const preview = URL.createObjectURL(file);
         return file.size > (isVideo(file) ? MAX_VIDEO : MAX_IMAGE)
@@ -108,7 +112,7 @@ export function UploadForm({ services, initialService, onDone }: { services: Ser
       update(it.file, { status: "uploading", progress: 0 });
       try {
         const name = title.trim() ? (waiting.length > 1 ? `${title.trim()} ${n + 1}` : title.trim()) : fileTitle(it.file.name);
-        const sig = await signUpload({ service, category: chosenCategory, title: name, brand, frame });
+        const sig = await signUpload({ service, category: chosenCategory, title: name, brand, frame }, saveAs(it.file));
         await uploadToCloudinary(it.file, sig, (p) => update(it.file, { progress: p }));
         update(it.file, { status: "done", progress: 1 });
         ok++;
@@ -156,9 +160,9 @@ export function UploadForm({ services, initialService, onDone }: { services: Ser
           </span>
           <span className="text-xl">{dragging ? "Drop to add" : queue.length ? "Add more files" : "Drag & drop photos or videos"}</span>
           <span className="text-sm text-muted">
-            or <span className="text-fg underline decoration-white/30 underline-offset-4">browse your computer</span> · JPG, PNG, WEBP up to 10 MB · MP4, MOV up to 100 MB
+            or <span className="text-fg underline decoration-white/30 underline-offset-4">browse your computer</span> · JPG, PNG, WEBP, GIF, SVG, HEIC, PSD, AI, PDF, TIFF and more up to 10 MB · videos up to 100 MB
           </span>
-          <input type="file" multiple accept="image/*,video/*" className="sr-only" onChange={(e) => (addFiles(e.target.files), (e.target.value = ""))} />
+          <input type="file" multiple accept={ACCEPT} className="sr-only" onChange={(e) => (addFiles(e.target.files), (e.target.value = ""))} />
         </label>
 
         {queue.length > 0 && (
@@ -196,12 +200,18 @@ export function UploadForm({ services, initialService, onDone }: { services: Ser
                         onMouseLeave={(e) => e.currentTarget.pause()}
                         className="h-full w-full object-cover"
                       />
+                    ) : it.noPreview ? (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-3 text-center text-muted">
+                        <Icon name="photo" className="size-8" />
+                        <span className="text-[11px]">No preview{saveAs(it.file) && ` · will be saved as ${saveAs(it.file)!.toUpperCase()}`}</span>
+                      </div>
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={it.preview}
                         alt=""
                         onLoad={(e) => update(it.file, { ratio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || 1 })}
+                        onError={() => update(it.file, { noPreview: true })}
                         className="h-full w-full object-cover"
                       />
                     )}

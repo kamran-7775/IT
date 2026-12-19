@@ -9,7 +9,7 @@ import { field, Icon, serviceTint, useFeedback, type AdminUpload, type Service }
 export type DeckSlotData = { ref: string; kind: string; title: string };
 
 /** A piece shown at its own shape inside a fixed frame (like a card in the deck). */
-function Piece({ u, frame = 0.8 }: { u: AdminUpload; frame?: number }) {
+export function Piece({ u, frame = 0.8 }: { u: AdminUpload; frame?: number }) {
   const r = ratioValue[u.ratio];
   const size = r >= frame ? { width: "100%", height: `${(frame / r) * 100}%` } : { width: `${(r / frame) * 100}%`, height: "100%" };
   return (
@@ -182,7 +182,7 @@ export function HomeEditor({
   );
 }
 
-function Picker({
+export function Picker({
   dialog,
   everything,
   services,
