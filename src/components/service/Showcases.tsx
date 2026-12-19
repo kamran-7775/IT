@@ -225,7 +225,7 @@ function Video() {
         </Reveal>
       </div>
       <Reveal className="mt-10">
-        <Sub note="Real screen recordings · sample clips">On the edit</Sub>
+        <Sub note="Screen recordings">On the edit</Sub>
       </Reveal>
       <div className="grid gap-6 md:grid-cols-3">
         {screens.map((c, i) => (

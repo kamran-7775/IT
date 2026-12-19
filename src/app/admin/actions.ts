@@ -118,13 +118,24 @@ export async function updateBuiltIn(id: string, input: { title: string; category
   updateTag(UPLOADS_CACHE_TAG);
 }
 
-/** Hides a built-in piece from the website (or shows it again). */
-export async function setBuiltInHidden(id: string, hidden: boolean) {
+/** Shows a built-in piece again that was hidden earlier. */
+export async function restoreBuiltIn(id: string) {
   await requireAdmin();
   requireBuiltIn(id);
   const o = await readOverrides();
   o.hidden = o.hidden.filter((h) => h !== id);
-  if (hidden) o.hidden.push(id);
+  await saveOverrides(o);
+  updateTag(UPLOADS_CACHE_TAG);
+}
+
+/** Deletes a built-in piece for good: it leaves the website and the admin, and can't be restored there. */
+export async function deleteBuiltIn(id: string) {
+  await requireAdmin();
+  requireBuiltIn(id);
+  const o = await readOverrides();
+  if (!o.deleted.includes(id)) o.deleted.push(id);
+  o.hidden = o.hidden.filter((h) => h !== id);
+  delete o.edits[id];
   await saveOverrides(o);
   updateTag(UPLOADS_CACHE_TAG);
 }

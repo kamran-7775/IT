@@ -10,7 +10,7 @@ export type Service = { slug: string; label: string; categories: string[] };
 export type AdminUpload = {
   id: string; // Cloudinary public_id, or "service/slug" for a built-in piece
   source: "upload" | "builtin"; // uploaded from /admin, or built into the code (content/gallery.ts)
-  hidden?: boolean; // built-in pieces can be hidden from the website and restored
+  hidden?: boolean; // built-in pieces hidden earlier; can be restored or deleted
   item?: GalleryItem; // built-in pieces render from this (designs, photos, clips)
   type: "image" | "video";
   service: string;

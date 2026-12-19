@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import logo from "@/assets/images/logo.png";
 import { servicePages } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -36,9 +38,7 @@ export function Nav() {
     >
       <nav className="nav-bar nav-shrink mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pr-2 pl-2">
         <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} — home`}>
-          <span className="flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-[#5b7cff] via-[#8b5cf6] to-[#c084fc] font-serif text-xl text-white italic shadow-[0_6px_20px_-6px_#8b5cf6]">
-            AN
-          </span>
+          <Image src={logo} alt="" sizes="80px" loading="eager" className="h-11 w-auto shrink-0 rounded-full" />
           <span className="leading-tight">
             <span className="block font-serif text-[22px] leading-none">{site.name}</span>
             <span className="hidden text-[11px] tracking-wide text-muted sm:block">

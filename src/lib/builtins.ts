@@ -1,6 +1,7 @@
-// The built-in gallery pieces (listed in content/gallery.ts) can be edited or hidden from /admin.
+// The built-in gallery pieces (listed in content/gallery.ts) can be edited or deleted from /admin.
 // Code can't change while the site runs, so those changes are kept as "overrides" in a small JSON file
-// on Cloudinary and applied on top of the list in code. Hiding is reversible ("Restore").
+// on Cloudinary and applied on top of the list in code. Deleted pieces are gone for good: they are
+// left out everywhere, the admin included. "hidden" holds pieces removed before deleting was permanent; those can be restored.
 
 import { cacheLife, cacheTag } from "next/cache";
 import { featured, galleries, type GalleryItem, type Ratio } from "@/content/gallery";
@@ -11,11 +12,12 @@ export const OVERRIDES_ID = "portfolio-settings/overrides.json";
 export type BuiltInEdit = { title?: string; category?: string; brand?: string; frame?: Ratio | "auto" };
 export type Overrides = {
   hidden: string[];
+  deleted: string[];
   edits: Record<string, BuiltInEdit>;
   deck?: { ref: string; kind: string; title?: string }[]; // home page card deck (see lib/deck.ts)
 };
 
-const empty = (): Overrides => ({ hidden: [], edits: {} });
+const empty = (): Overrides => ({ hidden: [], deleted: [], edits: {} });
 
 const slugify = (s: string) =>
   s
@@ -32,6 +34,12 @@ export function builtInEntries(slug: string): { id: string; item: GalleryItem }[
     seen.set(base, n);
     return { id: n > 1 ? `${base}-${n}` : base, item };
   });
+}
+
+/** The built-in pieces of a service that the admin has not deleted. */
+export function remainingBuiltIns(slug: string, o: Overrides) {
+  const deleted = new Set(o.deleted);
+  return builtInEntries(slug).filter((e) => !deleted.has(e.id));
 }
 
 /** A built-in piece with the admin's edits applied. */
@@ -52,6 +60,7 @@ export async function readOverrides(): Promise<Overrides> {
   const data = await readRawJson<Partial<Overrides>>(OVERRIDES_ID);
   return {
     hidden: Array.isArray(data?.hidden) ? data.hidden : [],
+    deleted: Array.isArray(data?.deleted) ? data.deleted : [],
     edits: data?.edits && typeof data.edits === "object" ? data.edits : {},
     deck: Array.isArray(data?.deck) ? data.deck : undefined,
   };
@@ -80,17 +89,17 @@ export async function saveOverrides(o: Overrides) {
 /** The built-in pieces of a service that are still shown, with edits applied. */
 export function visibleBuiltIns(slug: string, o: Overrides): GalleryItem[] {
   const hidden = new Set(o.hidden);
-  return builtInEntries(slug)
+  return remainingBuiltIns(slug, o)
     .filter((e) => !hidden.has(e.id))
     .map((e) => applyEdit(e.item, o.edits[e.id]));
 }
 
-/** The pieces that lead a service (hero collage, home-page chapter), skipping hidden ones. */
+/** The pieces that lead a service (hero collage, home-page chapter), skipping hidden and deleted ones. */
 export function featuredBuiltIns(slug: string, o: Overrides): GalleryItem[] {
   const entries = builtInEntries(slug);
-  const hidden = new Set(o.hidden);
+  const hidden = new Set([...o.hidden, ...o.deleted]);
   const picks = (featured[slug] ?? [0, 1, 2]).map((n) => entries[n]).filter((e) => e && !hidden.has(e.id));
-  // Top up from the rest if some featured pieces were hidden.
+  // Top up from the rest if some featured pieces were removed.
   for (const e of entries) {
     if (picks.length >= 3) break;
     if (!hidden.has(e.id) && !picks.includes(e)) picks.push(e);

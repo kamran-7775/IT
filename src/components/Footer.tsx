@@ -42,7 +42,9 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-4 border-t border-line px-8 py-6 text-xs text-muted md:px-12">
           <span>© {site.year} {site.name}</span>
-          <span>Sample photos: Pexels &amp; Unsplash · Sample clips: Mixkit</span>
+          <span>
+            powered by <span className="font-medium text-fg">kamii-dev</span>
+          </span>
         </div>
       </div>
     </footer>

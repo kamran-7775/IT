@@ -8,6 +8,7 @@ import { HomeDeck } from "./HomeDeck";
 export function Hero() {
   return (
     <section id="top" className="relative pt-32 md:pt-40">
+      <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[1000px]" aria-hidden="true" />
       <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 -z-[1] h-[900px]" aria-hidden="true" />
       <div className="mx-auto grid max-w-[1240px] items-center gap-16 px-4 md:px-6 lg:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-8">

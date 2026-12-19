@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #06061a;
+  --color-bg: #09091b;
   --color-bg-2: #0c0c26;
   --color-fg: #eef0ff;
   --color-muted: #a6aad0;
@@ -40,14 +40,14 @@ body {
 
 /* ---------- Glass ---------- */
 .glass {
-  background: linear-gradient(135deg, rgb(140 150 255 / 0.11), rgb(255 255 255 / 0.035));
-  border: 1px solid rgb(255 255 255 / 0.12);
+  background: linear-gradient(135deg, #15152f, #111125);
+  border: 1px solid rgb(255 255 255 / 0.08);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 20px 60px -30px rgb(0 0 0 / 0.6);
 }
 .glass-strong {
-  background: linear-gradient(135deg, rgb(150 150 255 / 0.17), rgb(255 255 255 / 0.06));
+  background: linear-gradient(135deg, #1b1a38, #121228);
   border: 1px solid rgb(255 255 255 / 0.18);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.2),
@@ -86,9 +86,10 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% -20%, #14134a 0%, var(--color-bg) 60%);
+  background: var(--color-bg);
 }
 .aurora span {
+  display: none; /* flat background, as in the Figma design */
   position: absolute;
   border-radius: 9999px;
   filter: blur(110px);
@@ -326,6 +327,14 @@ body {
     max-width: 1080px;
     transform: translateY(-6px);
   }
+}
+
+/* Hero glows from the Figma design: blue top-left, purple right, blue bottom-centre */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 45% 50% at 12% 18%, rgb(34 42 134 / 0.95), transparent 70%),
+    radial-gradient(ellipse 35% 60% at 82% 45%, rgb(82 41 158 / 0.9), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 45% 95%, rgb(17 36 89 / 0.9), transparent 70%);
 }
 
 /* Faint grid behind the hero, fading out at the edges */

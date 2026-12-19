@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, useTransition } from "react";
 import { frameOptions, nearestRatio, ratioValue } from "@/content/gallery";
 import { GalleryMedia } from "@/components/gallery/GalleryMedia";
-import { deleteUpload, setBuiltInHidden, updateBuiltIn, updateUpload } from "./actions";
+import { deleteBuiltIn, deleteUpload, restoreBuiltIn, updateBuiltIn, updateUpload } from "./actions";
 import { field, FramePicker, frameLabel, Icon, mb, serviceIcon, serviceTint, shortDate, useFeedback, type AdminUpload, type Frame, type Service } from "./ui";
 
 /** Uploaded work in its real frame shape, with filters, preview, edit and delete. */
@@ -65,7 +65,7 @@ export function Library({
     setBusyId(u.id);
     startTransition(async () => {
       try {
-        await setBuiltInHidden(u.id, false);
+        await restoreBuiltIn(u.id);
         toast(`“${u.title}” is back on the website.`);
       } catch (e) {
         toast(e instanceof Error ? e.message : String(e), "error");
@@ -76,35 +76,14 @@ export function Library({
   };
 
   const remove = async (u: AdminUpload) => {
-    if (u.source === "builtin") {
-      const ok = await confirm({
-        title: `Remove “${u.title}” from the website?`,
-        body: "This piece is built into the site's code, so it is hidden rather than erased. You can restore it any time from the Hidden filter.",
-        confirm: "Remove",
-        danger: true,
-      });
-      if (!ok) return;
-      setBusyId(u.id);
-      dialog.current?.close();
-      startTransition(async () => {
-        try {
-          await setBuiltInHidden(u.id, true);
-          toast(`“${u.title}” removed from the website.`);
-        } catch (e) {
-          toast(e instanceof Error ? e.message : String(e), "error");
-        } finally {
-          setBusyId(null);
-        }
-      });
-      return;
-    }
-    const ok = await confirm({ title: `Delete “${u.title}”?`, body: "It will be removed from the website and from Cloudinary. This can't be undone.", confirm: "Delete", danger: true });
+    const ok = await confirm({ title: `Delete “${u.title}”?`, body: `It will be permanently removed from the website${u.source === "upload" ? " and from Cloudinary" : " and this admin panel"}. This can't be undone.`, confirm: "Delete", danger: true });
     if (!ok) return;
     setBusyId(u.id);
     dialog.current?.close();
     startTransition(async () => {
       try {
-        await deleteUpload(u.id, u.type);
+        if (u.source === "builtin") await deleteBuiltIn(u.id);
+        else await deleteUpload(u.id, u.type);
         toast(`“${u.title}” deleted.`);
       } catch (e) {
         toast(e instanceof Error ? e.message : String(e), "error");
@@ -147,9 +126,11 @@ export function Library({
                 <option value="builtin" className="bg-bg">
                   Built-in
                 </option>
-                <option value="hidden" className="bg-bg">
-                  Hidden ({uploads.filter((u) => u.hidden).length})
-                </option>
+                {(source === "hidden" || uploads.some((u) => u.hidden)) && (
+                  <option value="hidden" className="bg-bg">
+                    Hidden ({uploads.filter((u) => u.hidden).length})
+                  </option>
+                )}
               </select>
               <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-2xl border border-white/12 bg-white/[0.04] px-3 text-[13px] outline-none" aria-label="Sort">
                 <option value="new" className="bg-bg">
@@ -232,15 +213,14 @@ export function Library({
                   <button onClick={() => open(i, true)} className="glass-dark flex size-9 items-center justify-center rounded-full hover:bg-white/25" aria-label={`Edit ${u.title}`} title="Edit">
                     <Icon name="edit" className="size-4" />
                   </button>
-                  {u.hidden ? (
+                  {u.hidden && (
                     <button onClick={() => restore(u)} className="flex h-9 items-center gap-1.5 rounded-full bg-emerald-400 px-3 text-xs font-medium text-[#06221a] hover:bg-emerald-300" title="Show on the website again">
                       <Icon name="eye" className="size-4" /> Restore
                     </button>
-                  ) : (
-                    <button onClick={() => remove(u)} className="glass-dark flex size-9 items-center justify-center rounded-full text-red-200 hover:bg-red-500/70" aria-label={`Delete ${u.title}`} title={u.source === "builtin" ? "Remove from website" : "Delete"}>
-                      <Icon name="trash" className="size-4" />
-                    </button>
                   )}
+                  <button onClick={() => remove(u)} className="glass-dark flex size-9 items-center justify-center rounded-full text-red-200 hover:bg-red-500/70" aria-label={`Delete ${u.title}`} title="Delete permanently">
+                    <Icon name="trash" className="size-4" />
+                  </button>
                 </div>
               </div>
               <div className="px-1 pt-2.5">
@@ -364,15 +344,14 @@ export function Library({
                       <a href={`/services/${current.service}#gallery`} target="_blank" className="flex items-center justify-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm hover:bg-white/15">
                         <Icon name="external" className="size-4" /> On website
                       </a>
-                      {current.hidden ? (
+                      {current.hidden && (
                         <button onClick={() => restore(current)} className="flex items-center justify-center gap-2 rounded-full bg-emerald-500/20 px-4 py-2.5 text-sm text-emerald-100 hover:bg-emerald-500/30">
                           <Icon name="eye" className="size-4" /> Restore
                         </button>
-                      ) : (
-                        <button onClick={() => remove(current)} className="flex items-center justify-center gap-2 rounded-full bg-red-500/15 px-4 py-2.5 text-sm text-red-200 hover:bg-red-500/25">
-                          <Icon name="trash" className="size-4" /> {current.source === "builtin" ? "Remove" : "Delete"}
-                        </button>
                       )}
+                      <button onClick={() => remove(current)} className={`${current.hidden ? "col-span-2 " : ""}flex items-center justify-center gap-2 rounded-full bg-red-500/15 px-4 py-2.5 text-sm text-red-200 hover:bg-red-500/25`}>
+                        <Icon name="trash" className="size-4" /> Delete
+                      </button>
                     </div>
                   </div>
                 </>

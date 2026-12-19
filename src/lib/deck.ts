@@ -2,7 +2,7 @@
 // (any upload or built-in piece) and its label; the choice is saved in the same settings file as other overrides.
 
 import type { GalleryItem } from "@/content/gallery";
-import { applyEdit, builtInEntries, type Overrides } from "./builtins";
+import { applyEdit, remainingBuiltIns, type Overrides } from "./builtins";
 import type { Upload } from "./uploads";
 import { servicePages } from "@/content/services";
 
@@ -23,20 +23,41 @@ export function pieceIndex(uploads: Upload[], o: Overrides) {
   const map = new Map<string, { service: string; item: GalleryItem }>();
   for (const u of uploads) map.set(u.id, { service: u.service, item: u.item });
   for (const s of servicePages)
-    for (const e of builtInEntries(s.slug)) map.set(e.id, { service: s.slug, item: applyEdit(e.item, o.edits[e.id]) });
+    for (const e of remainingBuiltIns(s.slug, o)) map.set(e.id, { service: s.slug, item: applyEdit(e.item, o.edits[e.id]) });
   return map;
 }
 
-/** The admin's saved slots, or the defaults; a slot whose piece was deleted falls back to its default. */
-export function deckSlots(o: Overrides): DeckSlot[] {
+/** The admin's saved slots, or the defaults. */
+function savedSlots(o: Overrides): DeckSlot[] {
   const saved = Array.isArray(o.deck) && o.deck.length === DECK_SIZE ? o.deck : defaultDeck;
   return saved.map((s, i) => ({ ref: String(s.ref), kind: String(s.kind || defaultDeck[i].kind), title: s.title ? String(s.title) : undefined }));
 }
 
+/**
+ * The slots with pieces that still exist. A deleted piece is replaced by the slot's default,
+ * or by any piece not on another card. Empty only when no pieces are left at all.
+ */
+export function deckSlots(index: ReturnType<typeof pieceIndex>, o: Overrides): DeckSlot[] {
+  if (!index.size) return [];
+  const saved = savedSlots(o);
+  const used = new Set(saved.map((s) => s.ref).filter((ref) => index.has(ref)));
+  return saved.map((slot, i) => {
+    if (index.has(slot.ref)) return slot;
+    const fallback = defaultDeck[i];
+    if (index.has(fallback.ref) && !used.has(fallback.ref)) {
+      used.add(fallback.ref);
+      return fallback;
+    }
+    const ref = [...index.keys()].find((id) => !used.has(id)) ?? [...index.keys()][0];
+    used.add(ref);
+    return { ref, kind: index.get(ref)!.item.category.slice(0, 16) };
+  });
+}
+
 export function resolveDeck(uploads: Upload[], o: Overrides): DeckCard[] {
   const index = pieceIndex(uploads, o);
-  return deckSlots(o).map((slot, i) => {
-    const found = index.get(slot.ref) ?? index.get(defaultDeck[i].ref)!;
+  return deckSlots(index, o).map((slot) => {
+    const found = index.get(slot.ref)!;
     return {
       ref: slot.ref,
       kind: slot.kind,

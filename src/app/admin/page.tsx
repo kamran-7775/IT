@@ -5,8 +5,8 @@ import { Suspense, type ReactNode } from "react";
 import { isAdmin, passwordIsSet } from "@/lib/admin-auth";
 import { cloudinaryConfig, imageUrl } from "@/lib/cloudinary";
 import { builtInCategories, fetchUploads, type Upload } from "@/lib/uploads";
-import { applyEdit, builtInEntries, readOverrides, type Overrides } from "@/lib/builtins";
-import { deckSlots, defaultDeck, pieceIndex } from "@/lib/deck";
+import { applyEdit, readOverrides, remainingBuiltIns, type Overrides } from "@/lib/builtins";
+import { deckSlots, pieceIndex } from "@/lib/deck";
 import { servicePages } from "@/content/services";
 import { site } from "@/content/site";
 import { Dashboard, type AdminUpload } from "./Dashboard";
@@ -85,7 +85,7 @@ async function AdminGate() {
   // Built-in pieces from content/gallery.ts, with the admin's edits applied
   const hidden = new Set(overrides.hidden);
   const builtIns: AdminUpload[] = servicePages.flatMap((s) =>
-    builtInEntries(s.slug).map(({ id, item: original }) => {
+    remainingBuiltIns(s.slug, overrides).map(({ id, item: original }) => {
       const edit = overrides.edits[id];
       const item = applyEdit(original, edit);
       const m = original.media;
@@ -117,9 +117,9 @@ async function AdminGate() {
     categories: [...new Set([...builtInCategories(s.slug), ...[...uploads, ...builtIns].filter((u) => u.service === s.slug).map((u) => u.category)])],
   }));
 
-  // Home page card deck: the saved choice (a removed piece falls back to its default)
+  // Home page card deck: the saved choice (a deleted piece is replaced)
   const index = pieceIndex(fresh, overrides);
-  const deck = deckSlots(overrides).map((s, i) => ({ ref: index.has(s.ref) ? s.ref : defaultDeck[i].ref, kind: s.kind, title: s.title ?? "" }));
+  const deck = deckSlots(index, overrides).map((s) => ({ ref: s.ref, kind: s.kind, title: s.title ?? "" }));
 
   return <Dashboard services={services} uploads={uploads} builtIns={builtIns} deck={deck} deckCustom={Boolean(overrides.deck)} siteName={site.name} />;
 }
